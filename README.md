@@ -183,6 +183,19 @@ against a root that a NEAR transaction committed.
 
 Exit codes are the interface: `0` = everything checked out, non-zero = something did not.
 
+### What `verify` checks — and what it does not
+
+`verify` checks, for every journal record that carries a receipt (PDR): 239-byte format,
+version (0x03 or 0x04), the notary Ed25519 signature (key taken from `MANIFEST.json` →
+`notary_pubkey_hex`), and for v0x03 that `payload_hash == work_hash`.
+It also verifies that `MANIFEST.json` `files` SHA-256 values and `counts` match the actual files.
+
+It does **not** check: whether the notary key is one you trust; entries without a receipt
+(counted as `without-pdr`); anchor publication on-chain unless you run `roots --rpc`;
+and `MANIFEST.source` is a local absolute path — scrub it before publishing an export.
+
+Checking signatures and inclusion needs no NEAR: the NEAR RPC is used only by `roots --rpc`.
+
 ### 5. Verify in the browser
 
 `verify/index.html` is a static page with no build step and no server side. Serve it and paste a

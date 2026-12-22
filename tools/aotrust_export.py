@@ -211,6 +211,21 @@ def cmd_verify(args) -> int:
     manifest = json.load(open(os.path.join(d, "MANIFEST.json"), encoding="utf-8"))
     pubkey = manifest["notary_pubkey_hex"]
 
+    mismatches = []
+    for name, expected in (manifest.get("files") or {}).items():
+        fp = os.path.join(d, name)
+        if not os.path.isfile(fp) or _sha256_file(fp) != expected:
+            mismatches.append(f"{name}: sha256 mismatch")
+    for name, expected_n in (manifest.get("counts") or {}).items():
+        fp = os.path.join(d, f"{name}.jsonl")
+        if os.path.isfile(fp):
+            n = sum(1 for _ in open(fp, encoding="utf-8"))
+            if n != int(expected_n):
+                mismatches.append(f"{name}: count {n} != manifest {expected_n}")
+    if mismatches:
+        print("MANIFEST MISMATCH: " + "; ".join(mismatches))
+        return 1
+
     ok = bad = skipped = 0
     failures = []
     for line in open(os.path.join(d, "journal.jsonl"), encoding="utf-8"):
