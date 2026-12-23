@@ -53,6 +53,8 @@ This repository is the code for (2) and (3), plus the verifiers that make (1) ch
 | `scripts/anchor.py` | standalone anchor job: `leaves.jsonl` → Merkle root → NEAR; dry run by default |
 | `tools/aotrust_export.py` | exit kit: `export` / `verify` / `roots`, works on an exported directory |
 | `tools/verify_inclusion.py` | offline Merkle inclusion-proof check (stdlib only, RFC 9162) |
+| `tools/verify_package.py` | offline verifier for an evidence package: inventory, signature, leaf binding, inclusion (needs `cryptography`) |
+| `examples/evidence-package-REF-001/` | self-contained example package (receipt, proofs, key, manifest); verify with `python3 tools/verify_package.py examples/evidence-package-REF-001` |
 | `verify/` | static browser page: paste a receipt, read `get_root` from a public RPC, compare the roots |
 | `examples/leaves.jsonl` | 3 synthetic leaves showing the leaf file format (no client data) |
 | `SECURITY.md` | how to report a vulnerability, scope, key policy |

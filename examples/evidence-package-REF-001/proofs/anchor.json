@@ -1,0 +1,9 @@
+{
+  "schema": "aotrust-anchor-v1",
+  "anchor_seq": 126,
+  "anchor_root": "170aa111f29235e47ce8f28c447a528b779857e4aa6414a399676faf2dea8383",
+  "anchor_ts_utc": 1797840099,
+  "anchor_tx": "9WpBvm2dGrhnusBJ8Y8taSn7ptAEEUeKG2nxJBBhFULf",
+  "near_anchor_tx": "7VsVZ4A1Ud7ojoQnSHgr2gz9vqtaePpw63zgYb4Tw8pm",
+  "source": "anchor_history (DB snapshot) + verify JSON 2026-12-22"
+}

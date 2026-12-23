@@ -1,0 +1,24 @@
+{
+  "schema": "aotrust-inclusion-v1",
+  "snapshot": "2026-12-22",
+  "leaf_kind": 16,
+  "leaf_len": 145,
+  "leaf_data_hex": "1016e9f56e8088d4dbb1544350c421bfd05fe99990569b01607ec1787aec40498f586a867ed0dba060d627b0be7d5df6b933e7cd1aa2c52a0ae68fa2094a72be9618e761644f44f1211e2256cac139d4dc05dc6102f664a8ab7c15dc8b50020bdb88e6fd1b2ac9e349000000000000000000000000000000000000000000000000000000000000000000000000000000fb",
+  "log_index": 447,
+  "anchor_index": 256,
+  "anchor_size": 301,
+  "anchor_root": "170aa111f29235e47ce8f28c447a528b779857e4aa6414a399676faf2dea8383",
+  "merkle_path": [
+    "b47d3f0998a2a629429c13b2b11e2d46f317130e5f74496178ce612c990edf15",
+    "5656ef8ff16e84b6c40130242cdc11a5de5957eaaa58951ab0fe61278e7675da",
+    "06e6c660d9135111ed6ff25070d0963839d8cb67ebc679a505ff2fe92b6b39a4",
+    "04f55a6dcc309b9d479683a059d593a17bf4621b791a651872640c54d8d4719b",
+    "7769620597fc6aada684975aee7a24902da8987101bf611401fc6feb61b98926",
+    "a4e617c12c153b0d958860c50bb1845e0b01488ef12efe9272ecaac545789200",
+    "5a48e2db6df1dd9973b66672686e84d28169cd2cc6dd085db53fad001eded2b7"
+  ],
+  "anchor_seq": 126,
+  "anchor_status": "anchored",
+  "merkle_tree_size": 257,
+  "note": "inclusion path for the anchor that covers this record; verify leaf per RFC 9162"
+}

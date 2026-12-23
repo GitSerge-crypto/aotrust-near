@@ -1,0 +1,106 @@
+{
+  "package_type": "AOTRUST-EVIDENCE-PACKAGE",
+  "package_version": "1",
+  "created_at_utc": "2026-12-23",
+  "evidence_type": "PDR-0x03",
+  "evidence_version": "v2.3 (0x03)",
+  "verification_spec_ref": "VERIFICATION-SPEC.md v1.2",
+  "issuer_id": "notary-node.near",
+  "evidence": {
+    "shield_id": "2ac35c78",
+    "seq": 251,
+    "work_hash": "1e2256cac139d4dc05dc6102f664a8ab7c15dc8b50020bdb88e6fd1b2ac9e349",
+    "timestamp_utc": 1794510059
+  },
+  "declared_profiles": [
+    "RECEIPT",
+    "OFFLINE_SIGNATURE",
+    "OFFLINE_INCLUSION",
+    "HISTORICAL_TRUST_MATERIALS"
+  ],
+  "disclosure_mode": "PUBLIC_EXAMPLE",
+  "files": [
+    {
+      "path": "README.md",
+      "role": "readme",
+      "media_type": "text/markdown",
+      "size_bytes": 1522,
+      "sha256": "aff6a2f1827706e250276a2c3aabd696aa06552783583730b251432ce98b104a",
+      "format": "markdown",
+      "format_version": "",
+      "source_ref": "reference package builder, 2026-12-23 (public edition)"
+    },
+    {
+      "path": "receipt/pdr.bin",
+      "role": "receipt",
+      "media_type": "application/octet-stream",
+      "size_bytes": 239,
+      "sha256": "586a867ed0dba060d627b0be7d5df6b933e7cd1aa2c52a0ae68fa2094a72be96",
+      "format": "PDR",
+      "format_version": "v2.3 (0x03)",
+      "source_ref": "GET /v1/shield/lookup/2ac35c78 (2026-12-22)"
+    },
+    {
+      "path": "proofs/inclusion.json",
+      "role": "inclusion",
+      "media_type": "application/json",
+      "size_bytes": 1266,
+      "sha256": "406639f4e731554bd64e5ae051a3e3cda600e064b9019e4226f38c81cf8d5406",
+      "format": "json",
+      "format_version": "aotrust-inclusion-v1",
+      "source_ref": "GET /v1/pdr/verify snapshot (2026-12-22)"
+    },
+    {
+      "path": "proofs/anchor.json",
+      "role": "anchor",
+      "media_type": "application/json",
+      "size_bytes": 372,
+      "sha256": "acc9ad77e2f17280083930265a3602360e6d7bde815057625ed65857d018b54e",
+      "format": "json",
+      "format_version": "aotrust-anchor-v1",
+      "source_ref": "anchor 126 snapshot (verify JSON, 2026-12-22)"
+    },
+    {
+      "path": "trust/issuer-key.json",
+      "role": "issuer_key",
+      "media_type": "application/json",
+      "size_bytes": 1806,
+      "sha256": "5d7bb7e0a62af9121ccd406f8d6b6c19fe6ff53a93575ff4b0538beb72c35c58",
+      "format": "json",
+      "format_version": "aotrust-issuer-key-v1",
+      "source_ref": "keys.json v1.0 (/.well-known/keys.json)"
+    },
+    {
+      "path": "trust/key-history.json",
+      "role": "key_history",
+      "media_type": "application/json",
+      "size_bytes": 1053,
+      "sha256": "c5ebe0bc3930dd2aab313cd7c3f49004c57c331fdfd25d16940b800ca9042268",
+      "format": "json",
+      "format_version": "aotrust-key-history-v1",
+      "source_ref": "keys.json v1.0 + historical trust policy v1.0"
+    },
+    {
+      "path": "observations/api-verify-2026-12-22.json",
+      "role": "observation",
+      "media_type": "application/json",
+      "size_bytes": 2494,
+      "sha256": "6461912e924bb22c7b8c35597b1ab292181e51958d3c2c6bb577eabaa14bd417",
+      "format": "json",
+      "format_version": "",
+      "source_ref": "GET /v1/pdr/verify (2026-12-22)"
+    }
+  ],
+  "provenance": {
+    "source_id": "aotrust-public-api",
+    "source_type": "issuer_response",
+    "source_ref": "GET /v1/shield/lookup/2ac35c78; GET /v1/pdr/verify/{pdr_b64} (snapshot 2026-12-22)",
+    "observed_at_utc": "2026-12-22T06:43:45Z"
+  },
+  "limitations": [
+    "historical issuer key applicability NOT_ESTABLISHED (valid_from UNKNOWN)",
+    "original content not included: content correspondence NOT_ESTABLISHED",
+    "snapshot anchor 126 / size 301: dynamic fields (anchor_root, merkle_path) date-bound",
+    "manifest is the builder's declaration, not an attestation; it does not list itself"
+  ]
+}
