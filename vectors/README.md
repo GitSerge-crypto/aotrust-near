@@ -1,6 +1,6 @@
-# vectors/: frozen reference examples (reference set rev2, 2026-12-24)
+# vectors/: frozen reference examples (reference set rev3, 2026-12-24)
 
-Status: **FROZEN** (rev1 2026-12-22; rev2 2026-12-24 is the English edition, values unchanged). Any change only by a new revision.
+Status: **FROZEN** (rev1 2026-12-22; rev2 2026-12-24: English edition, values unchanged; rev3 2026-12-24: REF-007 adds the missing agent_sig material). Any change only by a new revision.
 
 | REF | Folder | Type | Profile |
 |---|---|---|---|
@@ -14,4 +14,4 @@ Status: **FROZEN** (rev1 2026-12-22; rev2 2026-12-24 is the English edition, val
 Structure: `expected_report.json` (expectation), `metadata.json` (provenance, FROZEN), `inputs/`, `observed/`, `README.md`.
 Checksums: `MANIFEST.sha256`.
 
-Revision note: rev2 (2026-12-24) is an English edition of the rev1 set (2026-12-22). Values, hashes, statuses and claim identifiers are unchanged; only language and public-facing wording differ.
+Revision notes: rev2 (2026-12-24) is an English edition of the rev1 set (2026-12-22); values, hashes, statuses and claim identifiers are unchanged. rev3 (2026-12-24) adds `inputs/agent_sig_b64.txt` to REF-007 (the bytes whose sha256 was already declared in its input_set), so every deterministic expectation of the set is recomputable from the published files.

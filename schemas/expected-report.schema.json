@@ -1,0 +1,434 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:aotrust:expected-report.schema:1.0",
+  "title": "AOTrust expected_report.json (reference vectors, schema 1.0)",
+  "description": "Expected verification result of a reference example (REF). Schema 1.0 (2026-12-24), English edition of draft v0.5 (2026-12-22); see the Verification spec (section 14) and the Guarantee matrix.",
+  "type": "object",
+  "required": [
+    "report_schema_version",
+    "verification_spec_version",
+    "reference_id",
+    "evidence_type",
+    "verification_profile",
+    "input_set",
+    "context",
+    "expectations",
+    "invariants",
+    "conditional_expectations",
+    "dynamic_fields",
+    "limitations",
+    "references"
+  ],
+  "properties": {
+    "report_schema_version": {
+      "type": "string"
+    },
+    "verification_spec_version": {
+      "type": "string"
+    },
+    "reference_id": {
+      "type": "string"
+    },
+    "evidence_type": {
+      "enum": [
+        "PDR-0x03",
+        "PDR-0x04",
+        "CR1-selective",
+        "CR1-full",
+        "EV1",
+        "WITNESS"
+      ]
+    },
+    "verification_profile": {
+      "type": "string"
+    },
+    "input_set": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "role"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source": {
+            "type": "string"
+          },
+          "observed_ref": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "context": {
+      "type": "object",
+      "required": [
+        "mode",
+        "evaluation_time_utc",
+        "trust_policy_ref"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "ONLINE_AOTRUST",
+            "EXTERNAL_NETWORK",
+            "OFFLINE"
+          ]
+        },
+        "network_access": {
+          "type": "boolean"
+        },
+        "aotrust_access": {
+          "type": "boolean"
+        },
+        "trust_policy_ref": {
+          "type": "string"
+        },
+        "evaluation_time_utc": {
+          "type": "string"
+        }
+      }
+    },
+    "expectations": {
+      "type": "object",
+      "required": [
+        "validity",
+        "availability",
+        "trust",
+        "claims",
+        "completeness",
+        "coverage"
+      ],
+      "properties": {
+        "validity": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "check_id",
+              "expected_status",
+              "spec_reference"
+            ],
+            "properties": {
+              "check_id": {
+                "type": "string"
+              },
+              "scope": {
+                "type": "string"
+              },
+              "expected_status": {
+                "enum": [
+                  "VALID",
+                  "INVALID",
+                  "INDETERMINATE",
+                  "NOT_CHECKED",
+                  "NOT_APPLICABLE"
+                ]
+              },
+              "reason": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "enum": [
+                  "INPUT_UNAVAILABLE",
+                  "UNSUPPORTED_VERSION",
+                  "DEPENDENCY_UNAVAILABLE",
+                  "NETWORK_DISABLED",
+                  "CHECK_NOT_REQUESTED",
+                  "INSUFFICIENT_EVIDENCE",
+                  null
+                ]
+              },
+              "required_materials": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "condition": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "spec_reference": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "availability": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "material_id",
+              "expected_status"
+            ],
+            "properties": {
+              "material_id": {
+                "type": "string"
+              },
+              "expected_status": {
+                "enum": [
+                  "AVAILABLE",
+                  "PARTIAL",
+                  "UNAVAILABLE",
+                  "UNKNOWN",
+                  "NOT_APPLICABLE"
+                ]
+              },
+              "reason": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "trust": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "subject",
+              "expected_status",
+              "policy",
+              "source",
+              "scope",
+              "time",
+              "assumptions",
+              "limitations"
+            ],
+            "properties": {
+              "subject": {
+                "type": "string"
+              },
+              "expected_status": {
+                "enum": [
+                  "ESTABLISHED",
+                  "CONDITIONAL",
+                  "NOT_ESTABLISHED",
+                  "REJECTED",
+                  "NOT_ASSESSED",
+                  "NOT_APPLICABLE"
+                ]
+              },
+              "reason": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "policy": {
+                "type": "string"
+              },
+              "source": {
+                "type": "string"
+              },
+              "scope": {
+                "type": "string"
+              },
+              "time": {
+                "type": "string"
+              },
+              "assumptions": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "limitations": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "claim_id",
+              "expected_status"
+            ],
+            "properties": {
+              "claim_id": {
+                "type": "string",
+                "pattern": "^G(0[1-9]|[12][0-9]|30)$"
+              },
+              "expected_status": {
+                "enum": [
+                  "SUPPORTED",
+                  "CONDITIONAL",
+                  "NOT_ESTABLISHED",
+                  "CONTRADICTED",
+                  "NOT_ASSESSED",
+                  "NOT_APPLICABLE"
+                ]
+              },
+              "condition": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "spec_reference": {
+                "type": "string"
+              },
+              "claim_name": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "coverage": {
+          "type": "object",
+          "required": [
+            "checks"
+          ],
+          "properties": {
+            "checks": {
+              "type": "object",
+              "properties": {
+                "applicable": {
+                  "type": "integer"
+                },
+                "performed": {
+                  "type": "integer"
+                },
+                "valid": {
+                  "type": "integer"
+                },
+                "invalid": {
+                  "type": "integer"
+                },
+                "indeterminate": {
+                  "type": "integer"
+                },
+                "not_checked": {
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        },
+        "completeness": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "profile",
+              "expected_status",
+              "required_materials"
+            ],
+            "properties": {
+              "profile": {
+                "type": "string"
+              },
+              "expected_status": {
+                "enum": [
+                  "COMPLETE",
+                  "PARTIAL",
+                  "NOT_APPLICABLE"
+                ]
+              },
+              "required_materials": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "present_materials": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "missing_roles": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "invariants": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "conditional_expectations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "when",
+          "expected_status"
+        ],
+        "properties": {
+          "when": {
+            "type": "object"
+          },
+          "expected_status": {
+            "type": "string"
+          },
+          "reason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "spec_reference": {
+            "type": "string"
+          },
+          "check_id": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "dynamic_fields": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "references": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "evidence_version": {
+      "type": "string"
+    }
+  }
+}

@@ -1,6 +1,6 @@
 {
   "reference_id": "REF-005",
-  "reference_revision": "rev2",
+  "reference_revision": "rev3",
   "title": "Bilateral PDR (0x04) - docs live test vector (33a3d62a, seq 71, 2026-09-02)",
   "evidence_type": "PDR-0x04",
   "evidence_version": "v2.4 (0x04)",
@@ -38,9 +38,10 @@
     "Canonical is the docs vector; the API returns a rebuilt PDR.",
     "valid_from UNKNOWN → NOT_ESTABLISHED."
   ],
-  "supersedes": "rev1",
+  "supersedes": "rev2",
   "superseded_by": null,
   "frozen_at_utc": "2026-12-22",
   "rev2_at_utc": "2026-12-24",
-  "revision_note": "rev2 (2026-12-24): English edition; values, hashes and statuses unchanged from rev1 (FROZEN 2026-12-22)."
+  "revision_note": "rev3 (2026-12-24): REF-007 now includes the agent_sig bytes (inputs/agent_sig_b64.txt; sha256 2498973b...) so bilateral_binding and agent_signature are computable from the set; the other five references are unchanged from rev2 (English edition of rev1).",
+  "rev3_at_utc": "2026-12-24"
 }

@@ -26,7 +26,7 @@
       "id": "agent_sig",
       "role": "agent_signature",
       "sha256": "2498973b5db22bcd2c2bb579b2dfc617b9f648a4b213e0c93c9c3960b4f5e28d",
-      "source": "notary_ledger.agent_sig (64 B; frame of 32 bytes over work_hash)"
+      "source": "inputs/agent_sig_b64.txt (64 B; frame of 32 bytes over work_hash)"
     },
     {
       "id": "leaf_data",
