@@ -1,0 +1,518 @@
+{
+  "report_schema_version": "1.0-draft",
+  "verification_spec_version": "1.1",
+  "reference_id": "REF-007",
+  "evidence_type": "PDR-0x04",
+  "evidence_version": "v2.4 (0x04)",
+  "verification_profile": "BILATERAL_INCLUSION_OFFLINE",
+  "input_set": [
+    {
+      "id": "pdr_b64",
+      "role": "evidence",
+      "sha256": "1ee503c7c91544deb426bb3af630e527db268c8a245ffaee898f85f841006d13",
+      "source": "inputs/pdr_b64.txt (notary_ledger seq 215; shield 275ab5cc; 239 B; v4)"
+    },
+    {
+      "id": "work_hash",
+      "role": "content_digest",
+      "source": "883f2eb8…"
+    },
+    {
+      "id": "agent_pubkey",
+      "role": "agent_key",
+      "source": "022a733c… (= subject_hash)"
+    },
+    {
+      "id": "agent_sig",
+      "role": "agent_signature",
+      "sha256": "2498973b5db22bcd2c2bb579b2dfc617b9f648a4b213e0c93c9c3960b4f5e28d",
+      "source": "notary_ledger.agent_sig (64 B; frame of 32 bytes over work_hash)"
+    },
+    {
+      "id": "leaf_data",
+      "role": "log_leaf_v2",
+      "sha256": "6d30729c5577633f3f40ea4ffa163fefb804a5fbbbc5b7103a6d72926dd9796c",
+      "leaf_hash": "582cbbe87343c208986cc8ed3da9c7d1caecd1401927c4e91ec760447282ebf0",
+      "source": "verify JSON 22.12 (leaf_len 145; leaf_kind 0x10; log_index 410)"
+    },
+    {
+      "id": "merkle_path",
+      "role": "inclusion_proof",
+      "source": "verify JSON 22.12 (len 9; index 219; size 304)"
+    },
+    {
+      "id": "anchor_root",
+      "role": "root",
+      "source": "81d9e20e537b61cff798ecfb6f280066bed50d920b3883a5ef17dd342c1d6221 (anchor 127)"
+    },
+    {
+      "id": "anchor_ts",
+      "role": "anchor_time",
+      "source": "1797966089 (anchor_history seq 127)"
+    },
+    {
+      "id": "notary_pubkey",
+      "role": "issuer_key",
+      "source": "keys.json v1.0 (kid 1IO8CqvL…; 490f51f2…)"
+    }
+  ],
+  "context": {
+    "mode": "OFFLINE",
+    "network_access": false,
+    "aotrust_access": false,
+    "trust_policy_ref": "HISTORICAL-TRUST-POLICY.md v1.0",
+    "evaluation_time_utc": "2026-12-22T00:00:00Z"
+  },
+  "expectations": {
+    "validity": [
+      {
+        "check_id": "format_parse",
+        "scope": "PDR 239 B",
+        "expected_status": "VALID",
+        "reason": null,
+        "required_materials": [
+          "pdr_b64"
+        ],
+        "condition": "length == 239 and version in {3,4}",
+        "spec_reference": "VERIFICATION-SPEC v1.1 §7.0 step 1"
+      },
+      {
+        "check_id": "issuer_signature",
+        "scope": "PDR payload 175 B",
+        "expected_status": "VALID",
+        "reason": null,
+        "required_materials": [
+          "pdr_b64",
+          "notary_pubkey"
+        ],
+        "condition": "sig_scheme == 0x01",
+        "spec_reference": "§7.0 step 2"
+      },
+      {
+        "check_id": "bilateral_binding",
+        "scope": "payload_hash == binding hash",
+        "expected_status": "VALID",
+        "reason": null,
+        "required_materials": [
+          "pdr_b64",
+          "work_hash",
+          "agent_sig",
+          "agent_pubkey"
+        ],
+        "condition": "sha256(work_hash || agent_sig || agent_pubkey) == payload_hash",
+        "spec_reference": "§7.2 (bilateral)"
+      },
+      {
+        "check_id": "agent_signature",
+        "scope": "work_hash (32 B)",
+        "expected_status": "VALID",
+        "reason": null,
+        "required_materials": [
+          "work_hash",
+          "agent_sig",
+          "agent_pubkey"
+        ],
+        "condition": "Ed25519 (frame 32; tag 2147484061) valid by agent_pubkey",
+        "spec_reference": "§7.2 (bilateral) / G22"
+      },
+      {
+        "check_id": "leaf_binding",
+        "scope": "v2 leaf 145 B",
+        "expected_status": "VALID",
+        "reason": null,
+        "required_materials": [
+          "pdr_b64",
+          "leaf_data"
+        ],
+        "condition": "leaf_kind == 0x10 and leaf_len == 145 and pdr_digest == sha256(PDR)",
+        "spec_reference": "§7.0 step 4"
+      },
+      {
+        "check_id": "merkle_inclusion",
+        "scope": "index 219 / size 304",
+        "expected_status": "VALID",
+        "reason": null,
+        "required_materials": [
+          "leaf_data",
+          "merkle_path",
+          "anchor_root",
+          "anchor_index",
+          "anchor_size"
+        ],
+        "condition": "root from RFC 9162 §2.1.3 == anchor_root",
+        "spec_reference": "§7.0 step 5"
+      },
+      {
+        "check_id": "external_root",
+        "scope": "get_root(anchor_seq)",
+        "expected_status": "NOT_CHECKED",
+        "reason": "NETWORK_DISABLED",
+        "required_materials": [
+          "anchor_seq"
+        ],
+        "condition": "mode == OFFLINE",
+        "spec_reference": "§7.0 step 6"
+      },
+      {
+        "check_id": "payment_settlement",
+        "scope": "settlement",
+        "expected_status": "NOT_CHECKED",
+        "reason": "NETWORK_DISABLED",
+        "required_materials": [
+          "payment_hash",
+          "payer"
+        ],
+        "condition": "mode == OFFLINE (observed: settlement unknown)",
+        "spec_reference": "§7.0 step 7"
+      }
+    ],
+    "availability": [
+      {
+        "material_id": "pdr_b64",
+        "expected_status": "AVAILABLE"
+      },
+      {
+        "material_id": "leaf_data",
+        "expected_status": "AVAILABLE"
+      },
+      {
+        "material_id": "merkle_path",
+        "expected_status": "AVAILABLE"
+      },
+      {
+        "material_id": "anchor_root",
+        "expected_status": "AVAILABLE"
+      },
+      {
+        "material_id": "notary_pubkey",
+        "expected_status": "AVAILABLE"
+      },
+      {
+        "material_id": "original_content",
+        "expected_status": "UNAVAILABLE",
+        "reason": "NOT_INCLUDED"
+      },
+      {
+        "material_id": "historical_key_information",
+        "expected_status": "UNAVAILABLE",
+        "reason": "NOT_AVAILABLE"
+      }
+    ],
+    "trust": [
+      {
+        "subject": "historical_issuer_key_applicability",
+        "expected_status": "NOT_ESTABLISHED",
+        "reason": "INSUFFICIENT_HISTORICAL_INFORMATION",
+        "policy": "HISTORICAL-TRUST-POLICY.md v1.0 §6",
+        "source": "keys.json v1.0 (valid_from=null; basis UNKNOWN)",
+        "scope": "notary_issuer / notary-node.near",
+        "time": "2026-12-22",
+        "assumptions": [],
+        "limitations": [
+          "first appearance/publication/observation ≠ valid_from"
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claim_id": "G01",
+        "claim_name": "pdr_format_validity",
+        "expected_status": "SUPPORTED",
+        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G01"
+      },
+      {
+        "claim_id": "G02",
+        "claim_name": "pdr_signature_validity",
+        "expected_status": "SUPPORTED",
+        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G02"
+      },
+      {
+        "claim_id": "G03",
+        "claim_name": "signed_data_integrity",
+        "expected_status": "SUPPORTED",
+        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G03"
+      },
+      {
+        "claim_id": "G04",
+        "claim_name": "issuer_attribution",
+        "expected_status": "CONDITIONAL",
+        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G04",
+        "condition": "trust in keys.json v1.0 (operator statement)"
+      },
+      {
+        "claim_id": "G05",
+        "claim_name": "historical_issuer_attribution",
+        "expected_status": "NOT_ESTABLISHED",
+        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G05",
+        "condition": "valid_from is null (UNKNOWN)"
+      },
+      {
+        "claim_id": "G06",
+        "claim_name": "content_correspondence",
+        "expected_status": "NOT_ESTABLISHED",
+        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G06",
+        "condition": "original content bytes are not included"
+      },
+      {
+        "claim_id": "G07",
+        "claim_name": "subject_binding",
+        "expected_status": "SUPPORTED",
+        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G07",
+        "condition": "subject_hash == agent_pubkey; agent signature VALID under this key (0x04)"
+      },
+      {
+        "claim_id": "G08",
+        "claim_name": "work_binding",
+        "expected_status": "NOT_ESTABLISHED",
+        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G08",
+        "condition": "original work bytes are not included"
+      },
+      {
+        "claim_id": "G09",
+        "claim_name": "merkle_inclusion",
+        "expected_status": "SUPPORTED",
+        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G09",
+        "condition": "merkle_inclusion VALID (index 219 / size 304; anchor 127)"
+      },
+      {
+        "claim_id": "G10",
+        "claim_name": "tree_consistency",
+        "expected_status": "NOT_ESTABLISHED",
+        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G10",
+        "condition": "consistency proof not provided (GAP)"
+      },
+      {
+        "claim_id": "G11",
+        "claim_name": "external_root_correspondence",
+        "expected_status": "NOT_ASSESSED",
+        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G11",
+        "condition": "mode OFFLINE"
+      },
+      {
+        "claim_id": "G12",
+        "claim_name": "external_publication",
+        "expected_status": "NOT_ASSESSED",
+        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G12",
+        "condition": "mode OFFLINE (observed: near_anchor_tx 7KppyPxX…)"
+      },
+      {
+        "claim_id": "G13",
+        "claim_name": "temporal_evidence",
+        "expected_status": "SUPPORTED",
+        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G13",
+        "condition": "leaf ts 1793902977 == created_at/1e9; <= anchor 127 ts 1797966089"
+      },
+      {
+        "claim_id": "G14",
+        "claim_name": "witness_observation",
+        "expected_status": "NOT_ASSESSED",
+        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G14",
+        "condition": "checkpoint is not part of the profile"
+      },
+      {
+        "claim_id": "G15",
+        "claim_name": "independent_third_party_observation",
+        "expected_status": "NOT_ESTABLISHED",
+        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G15",
+        "condition": "no external observers (GAP)"
+      },
+      {
+        "claim_id": "G16",
+        "claim_name": "payment_related_commitment",
+        "expected_status": "SUPPORTED",
+        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G16",
+        "condition": "payment_anchor_type = X402_BASE; payment_hash = 275ab5cc…"
+      },
+      {
+        "claim_id": "G17",
+        "claim_name": "payment_settlement",
+        "expected_status": "NOT_ASSESSED",
+        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G17",
+        "condition": "mode OFFLINE (observed: settlement unknown)"
+      },
+      {
+        "claim_id": "G18",
+        "claim_name": "payer_attribution",
+        "expected_status": "NOT_ASSESSED",
+        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G18",
+        "condition": "payer = 0x9727… (observed snapshot; not confirmed offline)"
+      },
+      {
+        "claim_id": "G19",
+        "claim_name": "cr1_selective_disclosure",
+        "expected_status": "NOT_APPLICABLE",
+        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G19",
+        "condition": "evidence_type = PDR-0x04 (not CR1)"
+      },
+      {
+        "claim_id": "G20",
+        "claim_name": "cr1_full_disclosure",
+        "expected_status": "NOT_APPLICABLE",
+        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G20",
+        "condition": "not CR1"
+      },
+      {
+        "claim_id": "G21",
+        "claim_name": "external_provider_signature",
+        "expected_status": "NOT_APPLICABLE",
+        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G21",
+        "condition": "not CR1"
+      },
+      {
+        "claim_id": "G22",
+        "claim_name": "bilateral_binding",
+        "expected_status": "SUPPORTED",
+        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G22",
+        "condition": "both signatures VALID (notary + agent); payload_hash == binding hash"
+      },
+      {
+        "claim_id": "G23",
+        "claim_name": "ev1_evidence_binding",
+        "expected_status": "NOT_APPLICABLE",
+        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G23",
+        "condition": "not EV1"
+      },
+      {
+        "claim_id": "G24",
+        "claim_name": "evidence_portability",
+        "expected_status": "SUPPORTED",
+        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G24",
+        "condition": "input_set covers the BILATERAL_INCLUSION_OFFLINE profile"
+      },
+      {
+        "claim_id": "G25",
+        "claim_name": "offline_verification",
+        "expected_status": "SUPPORTED",
+        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G25",
+        "condition": "§7.0 steps 1–5 plus §7.2 without a network"
+      },
+      {
+        "claim_id": "G26",
+        "claim_name": "operator_continuity",
+        "expected_status": "NOT_ASSESSED",
+        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G26",
+        "condition": "Exit Kit is not part of the profile"
+      },
+      {
+        "claim_id": "G27",
+        "claim_name": "delivery",
+        "expected_status": "NOT_ESTABLISHED",
+        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G27",
+        "condition": "does not follow"
+      },
+      {
+        "claim_id": "G28",
+        "claim_name": "recipient_acceptance",
+        "expected_status": "NOT_ESTABLISHED",
+        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G28",
+        "condition": "does not follow"
+      },
+      {
+        "claim_id": "G29",
+        "claim_name": "correctness_of_content",
+        "expected_status": "NOT_ESTABLISHED",
+        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G29",
+        "condition": "does not follow from integrity"
+      },
+      {
+        "claim_id": "G30",
+        "claim_name": "legal_enforceability",
+        "expected_status": "NOT_ESTABLISHED",
+        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G30",
+        "condition": "not established by a technical check"
+      }
+    ],
+    "completeness": [
+      {
+        "profile": "BILATERAL_INCLUSION_OFFLINE",
+        "expected_status": "COMPLETE",
+        "required_materials": [
+          "pdr_b64",
+          "work_hash",
+          "agent_pubkey",
+          "agent_sig",
+          "leaf_data",
+          "merkle_path",
+          "anchor_root",
+          "anchor_index",
+          "anchor_size",
+          "notary_pubkey"
+        ],
+        "present_materials": [
+          "pdr_b64",
+          "work_hash",
+          "agent_pubkey",
+          "agent_sig",
+          "leaf_data",
+          "merkle_path",
+          "anchor_root",
+          "anchor_index",
+          "anchor_size",
+          "notary_pubkey"
+        ],
+        "missing_roles": []
+      }
+    ],
+    "coverage": {
+      "checks": {
+        "applicable": 8,
+        "performed": 6,
+        "valid": 6,
+        "invalid": 0,
+        "indeterminate": 0,
+        "not_checked": 2
+      }
+    }
+  },
+  "invariants": [
+    "valid == signature_valid",
+    "INVALID != NOT_CHECKED",
+    "NOT_ESTABLISHED != CONTRADICTED",
+    "for 0x04 payload_hash == sha256(work_hash || agent_sig || agent_pubkey)",
+    "anchor_index == position - 1 (0-based, cumulative log)"
+  ],
+  "conditional_expectations": [
+    {
+      "when": {
+        "mode": "EXTERNAL_NETWORK"
+      },
+      "expected_status": "VALID",
+      "reason": null,
+      "spec_reference": "§7.0 step 6 (get_root(anchor_seq) == anchor_root)",
+      "check_id": "external_root"
+    },
+    {
+      "when": {
+        "anchor_status": "pending"
+      },
+      "expected_status": "NOT_CHECKED",
+      "reason": "INPUT_UNAVAILABLE",
+      "spec_reference": "§7.0 step 5",
+      "check_id": "merkle_inclusion"
+    }
+  ],
+  "dynamic_fields": [
+    "anchor_seq",
+    "anchor_size",
+    "anchor_root",
+    "merkle_path",
+    "merkle_tree_size",
+    "anchor_status",
+    "anchor_ts"
+  ],
+  "limitations": [
+    "The expectation is set for the OFFLINE context and the input_set inputs; it is not an assessment of the truth or completeness of the content.",
+    "Historical applicability of the notary key: NOT_ESTABLISHED (valid_from UNKNOWN).",
+    "The record is an internal test pair (bilateral, seq 215/216, the same work_hash; 215 = paid path 5).",
+    "Snapshot: anchor 127 / size 304 / ts 1797966089 (22.12.2026 19:01 UTC); values are dynamic (class IV).",
+    "merkle_root in the PDR = 0x00*32 (as required); payment_hash = 275ab5cc…; payer = 0x9727Db8c…; settlement unknown.",
+    "Original content bytes are not included → content correspondence NOT_ESTABLISHED."
+  ],
+  "references": [
+    "VERIFICATION-SPEC.md v1.1 §7.0, §7.2 (bilateral), §7.6",
+    "GUARANTEE-MATRIX.md v1.1 (G01–G30)",
+    "HISTORICAL-TRUST-POLICY.md v1.0 §6",
+    "reference examples inventory (REF-007, added 22.12)",
+    "expected report contract v0.5 (FROZEN reference copy: vectors/)"
+  ]
+}

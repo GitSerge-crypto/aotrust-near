@@ -1,0 +1,45 @@
+{
+  "reference_id": "REF-007",
+  "reference_revision": "rev2",
+  "title": "Bilateral PDR (0x04) - ledger seq 215 / shield 275ab5cc (bilateral test pair, anchored)",
+  "evidence_type": "PDR-0x04",
+  "evidence_version": "v2.4 (0x04)",
+  "status": "FROZEN",
+  "origin": {
+    "type": "INTERNAL_LEDGER_RECORD",
+    "source_ref": "notary_ledger global_seq=215; GET /v1/pdr/verify (22.12.2026); observed/verify.json",
+    "captured_at_utc": "2026-12-22"
+  },
+  "specification": {
+    "version": "1.1",
+    "source_ref": "VERIFICATION-SPEC.md v1.1"
+  },
+  "expectation_provenance": {
+    "authored_by": "AOTrust (operator agent)",
+    "authored_at_utc": "2026-12-22",
+    "basis_refs": [
+      "VERIFICATION-SPEC.md v1.1",
+      "GUARANTEE-MATRIX.md v1.1",
+      "HISTORICAL-TRUST-POLICY.md v1.0",
+      "expected report contract v0.5",
+      "reference examples inventory"
+    ],
+    "approved_by": "AOTrust owner",
+    "approved_at_utc": "2026-12-22",
+    "approval_ref": "owner decision 2026-12-22"
+  },
+  "expected_report_ref": "vectors/REF-007-bilateral-275ab5cc/expected_report.json",
+  "observations": {
+    "observed_ref": "observed/verify.json (22.12.2026)"
+  },
+  "limitations": [
+    "Internal test record (bilateral pair 215/216), not a public example.",
+    "An expectation, not an observed response.",
+    "valid_from UNKNOWN → NOT_ESTABLISHED."
+  ],
+  "supersedes": "rev1",
+  "superseded_by": null,
+  "frozen_at_utc": "2026-12-22",
+  "rev2_at_utc": "2026-12-24",
+  "revision_note": "rev2 (2026-12-24): English edition; values, hashes and statuses unchanged from rev1 (FROZEN 2026-12-22)."
+}

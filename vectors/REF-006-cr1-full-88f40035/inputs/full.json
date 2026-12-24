@@ -1,0 +1,407 @@
+{
+  "schema": "aot-cr1-full",
+  "merkle": {
+    "algo": "aot-cr1",
+    "root": "ce738f9fb3b7413e011ca3a190cc50fadd30095f3d3a55cda171912a57db8174",
+    "leaves": [
+      {
+        "index": 0,
+        "key": "schemaVersion",
+        "hash": "2575d900c7bca1da507d4d09ded3b29885d865219f8c22d985627a0fe5c6da7d"
+      },
+      {
+        "index": 1,
+        "key": "createdAt",
+        "hash": "aa24b8b12944d09b30775c6f8c2922ac3cc180cfea83dffeb3de01873ef6a6ed"
+      },
+      {
+        "index": 2,
+        "key": "quoteTimestamp",
+        "hash": "e876d2905e95644aaf9ada57e651d8d8a0cabecdc37969682036d24f9a01eda9"
+      },
+      {
+        "index": 3,
+        "key": "originChain",
+        "hash": "67a31218ddadd1483f6a0942cecbcf2e908ed505e0e951bc333fe3b8ffdb13f7"
+      },
+      {
+        "index": 4,
+        "key": "destinationChain",
+        "hash": "da1ac94e8e4fbf6b9cb85052b60928df785fb9799edba72ceee9935dee5a1069"
+      },
+      {
+        "index": 5,
+        "key": "amountIn",
+        "hash": "efa67b9142d64508d798aa894d226765625656cbad172dc61bf0984b3f2fb3d2"
+      },
+      {
+        "index": 6,
+        "key": "amountOut",
+        "hash": "9bfaf9e0260aa2ccb931963bfd47a315cf1d3cb51231eec7de36ea9c356ee337"
+      },
+      {
+        "index": 7,
+        "key": "originAsset",
+        "hash": "441dc9cdbca85dcf441248a5ae2986b2022fb379426cf2b43eb7c6a06ec050d7"
+      },
+      {
+        "index": 8,
+        "key": "destinationAsset",
+        "hash": "dd03373856c3de139155262dfa53c05430c22bcbcef71fb92d275a13f4d9ffe1"
+      },
+      {
+        "index": 9,
+        "key": "recipient",
+        "hash": "d3f0146f34073f3b12ca79f10fd4098f738f43d64a717f3d6c37d827782e2dc0"
+      },
+      {
+        "index": 10,
+        "key": "depositAddress",
+        "hash": "935ec5edb47642a58dad9be535c7228d96a3cbdc744e68ee8a590287b39e80d1"
+      },
+      {
+        "index": 11,
+        "key": "status",
+        "hash": "5513188b433f078993e525ce704cd45b0aaee0138b1ad5af2c13fd60423852ce"
+      },
+      {
+        "index": 12,
+        "key": "originTxHashes",
+        "hash": "5e700fd424559214571057041414d632053c86737a14a0314c4f5167a9cc18b8"
+      },
+      {
+        "index": 13,
+        "key": "destinationTxHashes",
+        "hash": "29ca56f9066dbc59db8e899209e0ea7e3a6ed510290c57c871e72f805a5673f8"
+      },
+      {
+        "index": 14,
+        "key": "nearTxHashes",
+        "hash": "f0e38e69998315a1bb422381b58fa1f243748204dc962670a8db94e17a90809b"
+      },
+      {
+        "index": 15,
+        "key": "raw_1click_quote",
+        "hash": "743ac3c927c280ebc68f1a5d4d0ec711c47a2f503251000ecb4dda382e8eb1a9"
+      },
+      {
+        "index": 16,
+        "key": "raw_1click_status",
+        "hash": "6530aa51b4cb9bb4dec6f6f2fb5fe40a2e01279e28f8fcadcc3e6d2b7383f86b"
+      }
+    ]
+  },
+  "slots": [
+    {
+      "index": 0,
+      "key": "schemaVersion",
+      "value": "aot-cr1",
+      "salt": "b8993b3c55eba01de27b309f29538b22",
+      "leaf": "2575d900c7bca1da507d4d09ded3b29885d865219f8c22d985627a0fe5c6da7d"
+    },
+    {
+      "index": 1,
+      "key": "createdAt",
+      "value": "2026-12-17T20:35:14Z",
+      "salt": "3125a512ec75c93a8bd3ca0da5c2b96e",
+      "leaf": "aa24b8b12944d09b30775c6f8c2922ac3cc180cfea83dffeb3de01873ef6a6ed"
+    },
+    {
+      "index": 2,
+      "key": "quoteTimestamp",
+      "value": "2026-12-17T19:57:09.919Z",
+      "salt": "775e4d8eeca979802bfc0bfc15373846",
+      "leaf": "e876d2905e95644aaf9ada57e651d8d8a0cabecdc37969682036d24f9a01eda9"
+    },
+    {
+      "index": 3,
+      "key": "originChain",
+      "value": "base",
+      "salt": "15c16dbf4375c5c07ad68dabcd504b6f",
+      "leaf": "67a31218ddadd1483f6a0942cecbcf2e908ed505e0e951bc333fe3b8ffdb13f7"
+    },
+    {
+      "index": 4,
+      "key": "destinationChain",
+      "value": "bsc",
+      "salt": "040b974e3e8804ae3f7406508fec2716",
+      "leaf": "da1ac94e8e4fbf6b9cb85052b60928df785fb9799edba72ceee9935dee5a1069"
+    },
+    {
+      "index": 5,
+      "key": "amountIn",
+      "value": "2000000",
+      "salt": "6fb34f5939f002fbf8e3b25ad0b3949a",
+      "leaf": "efa67b9142d64508d798aa894d226765625656cbad172dc61bf0984b3f2fb3d2"
+    },
+    {
+      "index": 6,
+      "key": "amountOut",
+      "value": "1989391968974989583",
+      "salt": "c634ff17abef1e8a4f8516c8e3e2e051",
+      "leaf": "9bfaf9e0260aa2ccb931963bfd47a315cf1d3cb51231eec7de36ea9c356ee337"
+    },
+    {
+      "index": 7,
+      "key": "originAsset",
+      "value": "nep141:base-0x833589fcd6edb6e08f4c7c32d4f71b54bda02913.omft.near",
+      "salt": "2f89a3a561c36493af48da7c45503719",
+      "leaf": "441dc9cdbca85dcf441248a5ae2986b2022fb379426cf2b43eb7c6a06ec050d7"
+    },
+    {
+      "index": 8,
+      "key": "destinationAsset",
+      "value": "nep141:bnb-0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d.omdep.near",
+      "salt": "f259055a66cae8ab17f2e7ff1b69aa60",
+      "leaf": "dd03373856c3de139155262dfa53c05430c22bcbcef71fb92d275a13f4d9ffe1"
+    },
+    {
+      "index": 9,
+      "key": "recipient",
+      "value": "0x9727Db8c3A2157666c91A3C5ec58c182791f8a9D",
+      "salt": "b9e9eb4ffee00a8352e9c2a28b5866f9",
+      "leaf": "d3f0146f34073f3b12ca79f10fd4098f738f43d64a717f3d6c37d827782e2dc0"
+    },
+    {
+      "index": 10,
+      "key": "depositAddress",
+      "value": "0x34bd4a4A96E61E698423E560f95f1326c0BC1129",
+      "salt": "3d3c90c8186c3ea32349e099b5a3e25b",
+      "leaf": "935ec5edb47642a58dad9be535c7228d96a3cbdc744e68ee8a590287b39e80d1"
+    },
+    {
+      "index": 11,
+      "key": "status",
+      "value": "SUCCESS",
+      "salt": "3d293965af55a0a4ebc2821f1e53dae1",
+      "leaf": "5513188b433f078993e525ce704cd45b0aaee0138b1ad5af2c13fd60423852ce"
+    },
+    {
+      "index": 12,
+      "key": "originTxHashes",
+      "value": [
+        "0xf4ededb8b4af5b08789e286284ff2e33dea380ecc365e8d8548ee8918cf591d0"
+      ],
+      "salt": "9dc7ccd406974b5d6639e92479249235",
+      "leaf": "5e700fd424559214571057041414d632053c86737a14a0314c4f5167a9cc18b8"
+    },
+    {
+      "index": 13,
+      "key": "destinationTxHashes",
+      "value": [
+        "0x7588a1d7da12637565d01845cea9416a6f9c78bb8bd028705e39fc209fe7938e"
+      ],
+      "salt": "79e74916b21c2bc820d72fc4422c2c16",
+      "leaf": "29ca56f9066dbc59db8e899209e0ea7e3a6ed510290c57c871e72f805a5673f8"
+    },
+    {
+      "index": 14,
+      "key": "nearTxHashes",
+      "value": [
+        "iruqPJPZiZj8oCrBZeWCgL9TvkSuY4GCQat7drHdazd",
+        "469Sf5PVrXDNAJhWTQXwdh56taoBzqfBDdhmhXtzZ8wW",
+        "AWsUyYffN1qwiDdvh5HbMtvuAdGGNSztxXvQvJi2qCiz",
+        "5bvPhidx1fbrBsLWecYU55xHP5C4DUBm7r5YyXD3Y4qf"
+      ],
+      "salt": "dbe1cd22315749be78bc210fc7b9ffbe",
+      "leaf": "f0e38e69998315a1bb422381b58fa1f243748204dc962670a8db94e17a90809b"
+    },
+    {
+      "index": 15,
+      "key": "raw_1click_quote",
+      "value": {
+        "quote": {
+          "amountIn": "2000000",
+          "amountInFormatted": "2.0",
+          "amountInUsd": "1.999178000000",
+          "minAmountIn": "2000000",
+          "amountOut": "1989393051204959400",
+          "amountOutFormatted": "1.9893930512049594",
+          "amountOutUsd": "1.988575410661",
+          "minAmountOut": "1969499120692909806",
+          "timeEstimate": 40,
+          "refundFee": "2400",
+          "withdrawFee": "10004111692170213",
+          "deadline": "2026-12-20T20:27:09.000Z",
+          "timeWhenInactive": "2026-12-20T20:27:09.000Z",
+          "depositAddress": "0x34bd4a4A96E61E698423E560f95f1326c0BC1129"
+        },
+        "quoteRequest": {
+          "dry": false,
+          "depositMode": "SIMPLE",
+          "swapType": "EXACT_INPUT",
+          "slippageTolerance": 100,
+          "originAsset": "nep141:base-0x833589fcd6edb6e08f4c7c32d4f71b54bda02913.omft.near",
+          "depositType": "ORIGIN_CHAIN",
+          "destinationAsset": "nep141:bnb-0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d.omdep.near",
+          "amount": "2000000",
+          "refundTo": "0x9727Db8c3A2157666c91A3C5ec58c182791f8a9D",
+          "refundType": "ORIGIN_CHAIN",
+          "recipient": "0x9727Db8c3A2157666c91A3C5ec58c182791f8a9D",
+          "recipientType": "DESTINATION_CHAIN",
+          "deadline": "2026-12-17T20:27:09.000Z",
+          "confidentiality": "basic",
+          "quoteWaitingTimeMs": 5000,
+          "insured": false,
+          "appFees": []
+        },
+        "signature": "ed25519:5zFM6yTCReib5oiRmyGo7BcU5aub5jRwR8wtPLMYzedj4cSQCe38b7M65GF7CvR2C1Rws29CPT4tjcAUU9b1wbzY",
+        "timestamp": "2026-12-17T19:57:09.919Z",
+        "correlationId": "a5a0a62c-5c95-4d69-aa32-a8e0220e2c05"
+      },
+      "salt": "a174b677f8a8f3a2ac0ef3044a951160",
+      "leaf": "743ac3c927c280ebc68f1a5d4d0ec711c47a2f503251000ecb4dda382e8eb1a9"
+    },
+    {
+      "index": 16,
+      "key": "raw_1click_status",
+      "value": {
+        "status": "SUCCESS",
+        "updatedAt": "2026-12-17T19:59:04.000Z",
+        "correlationId": "47b96895-31e3-4ac1-82f5-641957090bf8",
+        "swapDetails": {
+          "depositedAmount": "2000000",
+          "depositedAmountUsd": "1.999194000000",
+          "depositedAmountFormatted": "2.0",
+          "intentHashes": [
+            "CsxCqH7dvF7ixeiyE2VkzuJiSEt5Cz92sb4u5wKK5mUC",
+            "8SXm1iiwto1R7EmoSbs4qpMDwThbk89bsxAqYoqSoC9V"
+          ],
+          "nearTxHashes": [
+            "iruqPJPZiZj8oCrBZeWCgL9TvkSuY4GCQat7drHdazd",
+            "469Sf5PVrXDNAJhWTQXwdh56taoBzqfBDdhmhXtzZ8wW",
+            "AWsUyYffN1qwiDdvh5HbMtvuAdGGNSztxXvQvJi2qCiz",
+            "5bvPhidx1fbrBsLWecYU55xHP5C4DUBm7r5YyXD3Y4qf"
+          ],
+          "amountIn": "2000000",
+          "amountInFormatted": "2.0",
+          "amountInUsd": "1.999194000000",
+          "amountOut": "1989391968974989583",
+          "amountOutFormatted": "1.989391968974989583",
+          "amountOutUsd": "1.988590244011",
+          "slippage": 0,
+          "refundedAmount": "0",
+          "refundedAmountFormatted": "0",
+          "refundedAmountUsd": "0",
+          "refundReason": null,
+          "refundFee": "2400",
+          "withdrawFee": "10004111692170213",
+          "originChainTxHashes": [
+            {
+              "hash": "0xf4ededb8b4af5b08789e286284ff2e33dea380ecc365e8d8548ee8918cf591d0",
+              "explorerUrl": ""
+            }
+          ],
+          "destinationChainTxHashes": [
+            {
+              "hash": "0x7588a1d7da12637565d01845cea9416a6f9c78bb8bd028705e39fc209fe7938e",
+              "explorerUrl": ""
+            }
+          ]
+        },
+        "quoteResponse": {
+          "timestamp": "2026-12-17T19:57:09.919Z",
+          "signature": "ed25519:5zFM6yTCReib5oiRmyGo7BcU5aub5jRwR8wtPLMYzedj4cSQCe38b7M65GF7CvR2C1Rws29CPT4tjcAUU9b1wbzY",
+          "quoteRequest": {
+            "dry": false,
+            "swapType": "EXACT_INPUT",
+            "depositMode": "SIMPLE",
+            "slippageTolerance": 100,
+            "originAsset": "nep141:base-0x833589fcd6edb6e08f4c7c32d4f71b54bda02913.omft.near",
+            "depositType": "ORIGIN_CHAIN",
+            "destinationAsset": "nep141:bnb-0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d.omdep.near",
+            "amount": "2000000",
+            "refundTo": "0x9727Db8c3A2157666c91A3C5ec58c182791f8a9D",
+            "refundType": "ORIGIN_CHAIN",
+            "recipient": "0x9727Db8c3A2157666c91A3C5ec58c182791f8a9D",
+            "recipientType": "DESTINATION_CHAIN",
+            "deadline": "2026-12-17T20:27:09.000Z",
+            "appFees": [],
+            "virtualChainRecipient": null,
+            "virtualChainRefundRecipient": null,
+            "referral": null,
+            "confidentiality": "basic"
+          },
+          "quote": {
+            "amountIn": "2000000",
+            "amountInFormatted": "2.0",
+            "amountInUsd": "1.999178000000",
+            "minAmountIn": "2000000",
+            "amountOut": "1989393051204959400",
+            "amountOutFormatted": "1.9893930512049594",
+            "amountOutUsd": "1.988575410661",
+            "minAmountOut": "1969499120692909806",
+            "timeWhenInactive": "2026-12-20T20:27:09.000Z",
+            "depositAddress": "0x34bd4a4A96E61E698423E560f95f1326c0BC1129",
+            "deadline": "2026-12-20T20:27:09.000Z",
+            "timeEstimate": 40,
+            "refundFee": "2400",
+            "withdrawFee": "10004111692170213"
+          }
+        }
+      },
+      "salt": "7d25e492d8698f0272696ca719d63b16",
+      "leaf": "6530aa51b4cb9bb4dec6f6f2fb5fe40a2e01279e28f8fcadcc3e6d2b7383f86b"
+    }
+  ],
+  "anchor": {
+    "shield_id": "88f40035",
+    "verify_url": "https://verify.aotrust.link/s/88f40035",
+    "pdr_b64": "AwEFh0ckawAAAABub3Rhcnktbm9kZS5uZWFyAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAM5zj5+zt0E+ARyjoZDMUPrdMAlfPTpVzaFxkSpX24F0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACI9AA1pE0lJ7WzRRqRNL96A94OFwlHDgLZRT1HayONm7WgLEklT4VkpvzFj/5EQkIFCpEiAp5MxLZElpFMfo3f+tbidrHnfctKZvvauBwTOsrptegRj2QEt++7v5JDzwA=",
+    "ledger": {
+      "leaf_kind": 16,
+      "leaf_data_hex": "10056c2302f0ec70b8937e19801e2289fdd01f47490d020c5cba873da1874cdd7a842b5e30491ca40f3e10269c979011cf052845fd8c136c182d6899512a1098df18f224d9e7ee9000ce738f9fb3b7413e011ca3a190cc50fadd30095f3d3a55cda171912a57db817400000000000000000000000000000000000000000000000000000000000000000000000000000124",
+      "index": 298,
+      "size": 299,
+      "path": [
+        "323b4852c0178b9b46f0bd1e3cbe62bef9878da6925e5bc52e637da2451f113c",
+        "2b0397ae644dbd240c6f67f2372c3dee7f0393d913cb8d5cd0ea8f7640e70804",
+        "bfa0260068cfd9b02eeb79aa964c8e7dcfef70a9a68c6c52faf34269f3256f49",
+        "5a48e2db6df1dd9973b66672686e84d28169cd2cc6dd085db53fad001eded2b7"
+      ],
+      "root": "aacd1e2b4d89ad0b0883910c4b629aec08055255602d015d00cd4e6d59889950",
+      "anchor_seq": 124,
+      "near_tx": "HJwXJM5EKCyPnYBm7hS2icFsarLabxH25jnaAiqTUPwA"
+    }
+  },
+  "quote_context": {
+    "quote": {
+      "amountIn": "2000000",
+      "amountInFormatted": "2.0",
+      "amountInUsd": "1.999178000000",
+      "minAmountIn": "2000000",
+      "amountOut": "1989393051204959400",
+      "amountOutFormatted": "1.9893930512049594",
+      "amountOutUsd": "1.988575410661",
+      "minAmountOut": "1969499120692909806",
+      "timeEstimate": 40,
+      "refundFee": "2400",
+      "withdrawFee": "10004111692170213",
+      "deadline": "2026-12-20T20:27:09.000Z",
+      "timeWhenInactive": "2026-12-20T20:27:09.000Z",
+      "depositAddress": "0x34bd4a4A96E61E698423E560f95f1326c0BC1129"
+    },
+    "quoteRequest": {
+      "dry": false,
+      "depositMode": "SIMPLE",
+      "swapType": "EXACT_INPUT",
+      "slippageTolerance": 100,
+      "originAsset": "nep141:base-0x833589fcd6edb6e08f4c7c32d4f71b54bda02913.omft.near",
+      "depositType": "ORIGIN_CHAIN",
+      "destinationAsset": "nep141:bnb-0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d.omdep.near",
+      "amount": "2000000",
+      "refundTo": "0x9727Db8c3A2157666c91A3C5ec58c182791f8a9D",
+      "refundType": "ORIGIN_CHAIN",
+      "recipient": "0x9727Db8c3A2157666c91A3C5ec58c182791f8a9D",
+      "recipientType": "DESTINATION_CHAIN",
+      "deadline": "2026-12-17T20:27:09.000Z",
+      "confidentiality": "basic",
+      "quoteWaitingTimeMs": 5000,
+      "insured": false,
+      "appFees": []
+    },
+    "signature": "ed25519:5zFM6yTCReib5oiRmyGo7BcU5aub5jRwR8wtPLMYzedj4cSQCe38b7M65GF7CvR2C1Rws29CPT4tjcAUU9b1wbzY",
+    "timestamp": "2026-12-17T19:57:09.919Z",
+    "correlationId": "a5a0a62c-5c95-4d69-aa32-a8e0220e2c05"
+  }
+}

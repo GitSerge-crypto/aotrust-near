@@ -1,0 +1,46 @@
+{
+  "reference_id": "REF-004",
+  "reference_revision": "rev2",
+  "title": "CR1 full audit view - NEAR Intents swap (bc863884)",
+  "evidence_type": "CR1-full",
+  "evidence_version": "AOT-CR1",
+  "status": "FROZEN",
+  "origin": {
+    "type": "PUBLISHED_EXAMPLE",
+    "source_ref": "aotrust-confidential-receipts examples/2026-12-19 (11 files); verify response for bc863884",
+    "captured_at_utc": "2026-12-22"
+  },
+  "specification": {
+    "version": "1.1",
+    "source_ref": "VERIFICATION-SPEC.md v1.1"
+  },
+  "expectation_provenance": {
+    "authored_by": "AOTrust (operator agent)",
+    "authored_at_utc": "2026-12-22",
+    "basis_refs": [
+      "VERIFICATION-SPEC.md v1.1",
+      "GUARANTEE-MATRIX.md v1.1",
+      "HISTORICAL-TRUST-POLICY.md v1.0",
+      "expected report contract v0.5",
+      "reference examples inventory"
+    ],
+    "approved_by": "AOTrust owner",
+    "approved_at_utc": "2026-12-22",
+    "approval_ref": "owner decision 2026-12-22"
+  },
+  "expected_report_ref": "vectors/REF-004-cr1-full-bc863884/expected_report.json",
+  "observations": {
+    "observed_ref": "verify response (2026-12-21); full.json checked 22.12"
+  },
+  "limitations": [
+    "An expectation, not an observed response.",
+    "Historical applicability of the notary key: NOT_ESTABLISHED (valid_from UNKNOWN).",
+    "External provider (1Click): trust in the key NOT_ASSESSED.",
+    "Full receipt disclosed (17 slots)."
+  ],
+  "supersedes": "rev1",
+  "superseded_by": null,
+  "frozen_at_utc": "2026-12-22",
+  "rev2_at_utc": "2026-12-24",
+  "revision_note": "rev2 (2026-12-24): English edition; values, hashes and statuses unchanged from rev1 (FROZEN 2026-12-22)."
+}

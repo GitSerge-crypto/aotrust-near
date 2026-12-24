@@ -57,6 +57,7 @@ This repository is the code for (2) and (3), plus the verifiers that make (1) ch
 | `examples/evidence-package-REF-001/` | self-contained example package (receipt, proofs, key, manifest); verify with `python3 tools/verify_package.py examples/evidence-package-REF-001` |
 | `schemas/evidence-package-manifest.schema.json` | JSON Schema (draft 2020-12) for an evidence package `manifest.json` (manifest v1, schema 1.0) |
 | `schemas/keys.schema.json` | JSON Schema (draft 2020-12) for the public key registry `keys.json` (live at https://api.aotrust.link/.well-known/keys.json, version 1.1) |
+| `vectors/` | frozen reference examples (REF-001, 003, 004, 005, 006, 007): expected_report.json, metadata.json, inputs/, observed/, MANIFEST.sha256 — rev2 English edition (2026-12-24) |
 | `verify/` | static browser page: paste a receipt, read `get_root` from a public RPC, compare the roots |
 | `examples/leaves.jsonl` | 3 synthetic leaves showing the leaf file format (no client data) |
 | `SECURITY.md` | how to report a vulnerability, scope, key policy |

@@ -1,0 +1,72 @@
+{
+  "valid": true,
+  "version": 4,
+  "payment_anchor_type": "X402_BASE",
+  "subject_hash": "022a733c3c289400e6ff88dfd4187db4518ebf455ea18fb408a27a49df983bc5",
+  "payload_hash": "5d788582618d53e61b8210e25d730e04af5e299c7ff3df7dc79a487ec23cdd6f",
+  "binding_hash": true,
+  "timestamp_utc": 1793902977,
+  "issuer_id": "notary-node.near",
+  "merkle_root": "0000000000000000000000000000000000000000000000000000000000000000",
+  "receipt_root_committed": false,
+  "anchor_seq": 127,
+  "anchor_root": "81d9e20e537b61cff798ecfb6f280066bed50d920b3883a5ef17dd342c1d6221",
+  "payment_hash": "275ab5cca406e217c1fc4811b704660375ca49c1efbfe77a55f9e206d20919c7",
+  "signature_valid": true,
+  "leaf_kind": 16,
+  "leaf_len": 145,
+  "leaf_kind_note": "leaf type is recorded in the anchor log, not in the receipt",
+  "tx_verified_on_chain": true,
+  "near_anchor_tx": "7KppyPxXQHBTD5om56vwrVJn69dc3FUw33jF3k1twGDX",
+  "log_index": 410,
+  "leaf_data": "1000000000000000000000000000000000000000000000000000000000000000001ee503c7c91544deb426bb3af630e527db268c8a245ffaee898f85f841006d1318e53940e8a59c00883f2eb84a59ed9808eb426d276695f1061445635d4891457bc4a55abba97379022a733c3c289400e6ff88dfd4187db4518ebf455ea18fb408a27a49df983bc500000000000000d7",
+  "anchor_status": "anchored",
+  "anchor_index": 219,
+  "anchor_size": 304,
+  "merkle_path": [
+    "387a9bab895c74c40682bec6b5557529f650e5ae429f7afa3afca06c32421ac4",
+    "29f20110f27663c013dae9a4b4e53987c6b811d372ab5494eee413d7c64fd88d",
+    "e911b979e0e4a50688f2e94fb29a9362854b486b71366e08b833112bb9cea8c5",
+    "ead14e03e938183646d85641665fb0e4c8f2d08a3b8390a169340804ccd68161",
+    "069fcadab39c4e55f4e6a56a092031afb953c38b3eb05f4b702a80cd40a42e73",
+    "38841b7b675391cbc7b4e1a76eff5aea3fef6e0a8edd01c557fc1dce6cd4b778",
+    "c1a44c23563d9b15bc5813fd994f9775ad1fe4ceb3524eeeb84fd8c8bdeddf2d",
+    "fb5de336a99a01dc0951c25cfba642c894ba25886f76b9d0cf5418bbc8aa0858",
+    "c8efbcf4375ed6878aaac21bbcab12b368786c743dd39358f5dc32f285110ea4"
+  ],
+  "anchor_tx": "4HmoDxV8p8yDrSAZUVEAembcqpPXfnPRbFcDSNziQHeC",
+  "anchor_note": "inclusion path for the anchor that covers this record; verify leaf per RFC 9162",
+  "error": null,
+  "tx_verified_cached": true,
+  "merkle_tree_size": 221,
+  "merkle_proof": [],
+  "merkle_note": "anchor_root resolved from the ledger; inclusion path is available via the transparency log",
+  "lineage": {
+    "this_record": {
+      "seq": 215,
+      "ts_utc": 1793902977,
+      "class": "paid",
+      "shield_id": "275ab5cc",
+      "standing": "FIRST_ELIGIBLE"
+    },
+    "first_record": {
+      "seq": 215,
+      "ts_utc": 1793902977,
+      "class": "paid",
+      "shield_id": "275ab5cc"
+    },
+    "first_eligible": {
+      "seq": 215,
+      "ts_utc": 1793902977,
+      "class": "paid",
+      "shield_id": "275ab5cc"
+    },
+    "total_records": 2
+  },
+  "work_hash": "883f2eb84a59ed9808eb426d276695f1061445635d4891457bc4a55abba97379",
+  "settlement": "unknown",
+  "payer": "0x9727Db8c3A2157666c91A3C5ec58c182791f8a9D",
+  "payer_network": "base",
+  "payer_source": "transfer_log",
+  "payer_url": "https://basescan.org/address/0x9727Db8c3A2157666c91A3C5ec58c182791f8a9D"
+}

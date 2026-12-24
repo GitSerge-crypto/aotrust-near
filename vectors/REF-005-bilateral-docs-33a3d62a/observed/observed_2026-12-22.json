@@ -1,0 +1,57 @@
+{
+  "lookup": {
+    "found": true,
+    "pdr_b64": "BAEF+WWYagAAAABub3Rhcnktbm9kZS5uZWFyAAAAAAAAAAAAAAAAAAAAAAAAAAD0fkjwi5tUBi8ztykeVLNdlEIb0LAgyqn4ZiwbKHxOY3cZwnFJrZG0uXDpv9BbL3RlObs557BxJhIqr3Uo138hyvx6ifH7DfHxJqfo5rUETA+g513NHXBW9ceOXN7UP7gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEh9QNBCcTxpJVBwEfD4IU2E9iMShsRFAlhFeMdssQY5LTXRYXd6zouhzGuebzWdfUeC7hID56/4NDtIPHa76AY=",
+    "shield_id": "33a3d62a",
+    "work_hash": "2f77a4bc0d904c921270e3071873432487d584404610b43103807edebc9b1dca",
+    "payment_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "timestamp_utc": 1788372473,
+    "near_anchor_tx": "4ncr7V9tcHaZXd3j6spVsGFqK6S2LfNN7882kYUYbZvW",
+    "lineage": {
+      "this_record": {
+        "seq": 71,
+        "ts_utc": 1788372473,
+        "class": "paid",
+        "shield_id": "33a3d62a",
+        "standing": "FIRST_ELIGIBLE"
+      },
+      "first_record": {
+        "seq": 71,
+        "ts_utc": 1788372473,
+        "class": "paid",
+        "shield_id": "33a3d62a"
+      },
+      "first_eligible": {
+        "seq": 71,
+        "ts_utc": 1788372473,
+        "class": "paid",
+        "shield_id": "33a3d62a"
+      },
+      "total_records": 1
+    },
+    "previous_version": null,
+    "registration_role": "first",
+    "first_seen_at": 1788372473,
+    "first_seen_at_iso": "2026-09-02T18:07:53Z",
+    "first_pdr_id": "33a3d62a",
+    "registrations": 1,
+    "settlement": "unknown",
+    "payer": null
+  },
+  "verify_docs_vector": {
+    "valid": true,
+    "signature_valid": true,
+    "version": 4,
+    "anchor_status": "pending",
+    "anchor_seq": null,
+    "anchor_index": null,
+    "anchor_size": null,
+    "log_index": null,
+    "leaf_kind": null,
+    "leaf_len": null,
+    "settlement": "unknown",
+    "timestamp_utc": 1788372473,
+    "payment_anchor_type": "X402_BASE",
+    "payer": null
+  }
+}

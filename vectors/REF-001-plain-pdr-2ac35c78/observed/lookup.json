@@ -1,0 +1,34 @@
+{
+  "found": true,
+  "pdr_b64": "AwEA6wz2agAAAABub3Rhcnktbm9kZS5uZWFyAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB4iVsrBOdTcBdxhAvZkqKt8FdyLUAIL24jm/RsqyeNJAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFhLbyYGVxHXjiKKl/ViuMynKnbyZdLsB7g1j9xszv9M41YAUzKiriUd5HlqPDrJpqi06CXA3PscHnOA4qiQegI=",
+  "shield_id": "2ac35c78",
+  "work_hash": "1e2256cac139d4dc05dc6102f664a8ab7c15dc8b50020bdb88e6fd1b2ac9e349",
+  "payment_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+  "timestamp_utc": 1794510059,
+  "near_anchor_tx": "7VsVZ4A1Ud7ojoQnSHgr2gz9vqtaePpw63zgYb4Tw8pm",
+  "lineage": {
+    "this_record": {
+      "seq": 251,
+      "ts_utc": 1794510059,
+      "class": "unsigned_free",
+      "shield_id": "2ac35c78",
+      "standing": "NO_CLAIM"
+    },
+    "first_record": {
+      "seq": 251,
+      "ts_utc": 1794510059,
+      "class": "unsigned_free",
+      "shield_id": "2ac35c78"
+    },
+    "first_eligible": null,
+    "total_records": 1
+  },
+  "previous_version": null,
+  "registration_role": "first",
+  "first_seen_at": 1794510059,
+  "first_seen_at_iso": "2026-11-12T19:00:59Z",
+  "first_pdr_id": "2ac35c78",
+  "registrations": 1,
+  "settlement": "unknown",
+  "payer": null
+}

@@ -1,0 +1,547 @@
+{
+  "report_schema_version": "1.0-draft",
+  "verification_spec_version": "1.1",
+  "reference_id": "REF-003",
+  "evidence_type": "CR1-selective",
+  "evidence_version": "AOT-CR1",
+  "verification_profile": "CR1_SELECTIVE_OFFLINE",
+  "input_set": [
+    {
+      "id": "view.json",
+      "role": "cr1_selective_view",
+      "sha256": "e84017b9af1e17c5aaa9978b9b92f6c299849cd30d76b1292a12d9139bc04647",
+      "source": "examples/2026-12-19/view.json (aotrust-confidential-receipts)"
+    },
+    {
+      "id": "pdr_b64",
+      "role": "evidence",
+      "sha256": "aa2e6ebe67cf4ad8b76151a78da0c90efd14e7bf34f7be91570e47f4c05c009f",
+      "source": "view.anchor.pdr_b64 (seq 293; shield bc863884)"
+    },
+    {
+      "id": "leaf_data",
+      "role": "log_leaf_v2",
+      "sha256": "b6ba481ff2a7852f63ebec98528cd68f46cb3ba63e31725b3db65017a23e11e9",
+      "leaf_hash": "17e42ed52fab82967b597b219b2471d6db75696d4f5f86b17c96c05ea8ad96b8",
+      "source": "view.anchor.ledger.leaf_data_hex (145 B; leaf_kind 0x10)"
+    },
+    {
+      "id": "merkle_path",
+      "role": "inclusion_proof",
+      "source": "view.anchor.ledger.path (len 5; index 299; size 300)"
+    },
+    {
+      "id": "anchor_root",
+      "role": "root",
+      "source": "615d4408c79d04592a04494cfb855fd9ab745bcdbdf446b95985fe11fa4c4362 (anchor 125)"
+    },
+    {
+      "id": "anchor_ts",
+      "role": "anchor_time",
+      "source": "1797674441 (anchor_history seq 125)"
+    },
+    {
+      "id": "notary_pubkey",
+      "role": "issuer_key",
+      "source": "keys.json v1.0 (kid 1IO8CqvL…; 490f51f2…)"
+    }
+  ],
+  "context": {
+    "mode": "OFFLINE",
+    "network_access": false,
+    "aotrust_access": false,
+    "trust_policy_ref": "HISTORICAL-TRUST-POLICY.md v1.0",
+    "evaluation_time_utc": "2026-12-22T00:00:00Z"
+  },
+  "expectations": {
+    "validity": [
+      {
+        "check_id": "format_parse",
+        "scope": "PDR 239 B",
+        "expected_status": "VALID",
+        "reason": null,
+        "required_materials": [
+          "pdr_b64"
+        ],
+        "condition": "length == 239 and version in {3,4}",
+        "spec_reference": "VERIFICATION-SPEC v1.1 §7.0 step 1"
+      },
+      {
+        "check_id": "issuer_signature",
+        "scope": "PDR payload 175 B",
+        "expected_status": "VALID",
+        "reason": null,
+        "required_materials": [
+          "pdr_b64",
+          "notary_pubkey"
+        ],
+        "condition": "sig_scheme == 0x01",
+        "spec_reference": "§7.0 step 2"
+      },
+      {
+        "check_id": "work_hash_mapping",
+        "scope": "payload_hash (0x03 = work_hash)",
+        "expected_status": "VALID",
+        "reason": null,
+        "required_materials": [
+          "pdr_b64"
+        ],
+        "condition": "work_hash == payload_hash.hex() == CR1 root",
+        "spec_reference": "§7.0 step 3"
+      },
+      {
+        "check_id": "cr1_root_binding",
+        "scope": "aot-cr1 merkle root",
+        "expected_status": "VALID",
+        "reason": null,
+        "required_materials": [
+          "view.json",
+          "pdr_b64"
+        ],
+        "condition": "merkle.root == work_hash (55878ee6b331bcebf477ca45f3bb9e8302161cdb2edd024d0f3a5e2405fd1479)",
+        "spec_reference": "§7.3 (CR1; rules: aotrust-confidential-receipts repository)"
+      },
+      {
+        "check_id": "cr1_revealed_slot_proofs",
+        "scope": "disclosed slots 0,1,5,6,11",
+        "expected_status": "VALID",
+        "reason": null,
+        "required_materials": [
+          "view.json"
+        ],
+        "condition": "leaf_hash(idx,key,value,salt) → proof → root; hidden slots are NOT_ESTABLISHED",
+        "spec_reference": "§7.3 (CR1 selective; rules: aotrust-confidential-receipts repository)"
+      },
+      {
+        "check_id": "leaf_binding",
+        "scope": "v2 leaf 145 B",
+        "expected_status": "VALID",
+        "reason": null,
+        "required_materials": [
+          "pdr_b64",
+          "leaf_data"
+        ],
+        "condition": "leaf_kind == 0x10 and leaf_len == 145 and pdr_digest == sha256(PDR)",
+        "spec_reference": "§7.0 step 4"
+      },
+      {
+        "check_id": "merkle_inclusion",
+        "scope": "index 299 / size 300",
+        "expected_status": "VALID",
+        "reason": null,
+        "required_materials": [
+          "leaf_data",
+          "merkle_path",
+          "anchor_root",
+          "anchor_index",
+          "anchor_size"
+        ],
+        "condition": "root from RFC 9162 §2.1.3 == anchor_root",
+        "spec_reference": "§7.0 step 5"
+      },
+      {
+        "check_id": "external_root",
+        "scope": "get_root(anchor_seq)",
+        "expected_status": "NOT_CHECKED",
+        "reason": "NETWORK_DISABLED",
+        "required_materials": [
+          "anchor_seq"
+        ],
+        "condition": "mode == OFFLINE",
+        "spec_reference": "§7.0 step 6"
+      },
+      {
+        "check_id": "payment_settlement",
+        "scope": "settlement",
+        "expected_status": "NOT_CHECKED",
+        "reason": "NETWORK_DISABLED",
+        "required_materials": [
+          "payment_hash",
+          "payer"
+        ],
+        "condition": "mode == OFFLINE (observed: settlement=verified, tx_verified_on_chain=true)",
+        "spec_reference": "§7.0 step 7"
+      },
+      {
+        "check_id": "provider_signature",
+        "scope": "slot 15 (raw_1click_quote)",
+        "expected_status": "NOT_CHECKED",
+        "reason": "INPUT_UNAVAILABLE",
+        "required_materials": [
+          "full.json"
+        ],
+        "condition": "slot 15 is not disclosed in the selective view",
+        "spec_reference": "§7.3 (CR1) / G21"
+      }
+    ],
+    "availability": [
+      {
+        "material_id": "view.json",
+        "expected_status": "AVAILABLE"
+      },
+      {
+        "material_id": "pdr_b64",
+        "expected_status": "AVAILABLE"
+      },
+      {
+        "material_id": "anchor_proof",
+        "expected_status": "AVAILABLE"
+      },
+      {
+        "material_id": "notary_pubkey",
+        "expected_status": "AVAILABLE"
+      },
+      {
+        "material_id": "historical_key_information",
+        "expected_status": "UNAVAILABLE",
+        "reason": "NOT_AVAILABLE"
+      },
+      {
+        "material_id": "full_receipt",
+        "expected_status": "UNAVAILABLE",
+        "reason": "NOT_DISCLOSED"
+      },
+      {
+        "material_id": "provider_quote",
+        "expected_status": "UNAVAILABLE",
+        "reason": "NOT_DISCLOSED"
+      }
+    ],
+    "trust": [
+      {
+        "subject": "historical_issuer_key_applicability",
+        "expected_status": "NOT_ESTABLISHED",
+        "reason": "INSUFFICIENT_HISTORICAL_INFORMATION",
+        "policy": "HISTORICAL-TRUST-POLICY.md v1.0 §6",
+        "source": "keys.json v1.0 (valid_from=null; basis UNKNOWN)",
+        "scope": "notary_issuer / notary-node.near",
+        "time": "2026-12-22",
+        "assumptions": [],
+        "limitations": [
+          "first appearance/publication/observation ≠ valid_from"
+        ]
+      },
+      {
+        "subject": "external_provider_key_trust",
+        "expected_status": "NOT_ASSESSED",
+        "reason": null,
+        "policy": "HISTORICAL-TRUST-POLICY.md v1.0 §2",
+        "source": "keys.json v1.0 external_key_references (status unknown); bundle.py:32",
+        "scope": "1Click",
+        "time": "2026-12-22",
+        "assumptions": [],
+        "limitations": [
+          "external provider; key status UNKNOWN"
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claim_id": "G01",
+        "claim_name": "pdr_format_validity",
+        "expected_status": "SUPPORTED",
+        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G01"
+      },
+      {
+        "claim_id": "G02",
+        "claim_name": "pdr_signature_validity",
+        "expected_status": "SUPPORTED",
+        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G02"
+      },
+      {
+        "claim_id": "G03",
+        "claim_name": "signed_data_integrity",
+        "expected_status": "SUPPORTED",
+        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G03"
+      },
+      {
+        "claim_id": "G04",
+        "claim_name": "issuer_attribution",
+        "expected_status": "CONDITIONAL",
+        "condition": "trust in keys.json v1.0 (operator statement)",
+        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G04"
+      },
+      {
+        "claim_id": "G05",
+        "claim_name": "historical_issuer_attribution",
+        "expected_status": "NOT_ESTABLISHED",
+        "condition": "valid_from is null (UNKNOWN)",
+        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G05"
+      },
+      {
+        "claim_id": "G06",
+        "claim_name": "content_correspondence",
+        "expected_status": "NOT_ESTABLISHED",
+        "condition": "full content (17 slots) is not disclosed: selective view",
+        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G06"
+      },
+      {
+        "claim_id": "G07",
+        "claim_name": "subject_binding",
+        "expected_status": "NOT_ESTABLISHED",
+        "condition": "subject_hash = 0x00*32",
+        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G07"
+      },
+      {
+        "claim_id": "G08",
+        "claim_name": "work_binding",
+        "expected_status": "NOT_ESTABLISHED",
+        "condition": "full receipt is not disclosed (selective view)",
+        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G08"
+      },
+      {
+        "claim_id": "G09",
+        "claim_name": "merkle_inclusion",
+        "expected_status": "SUPPORTED",
+        "condition": "merkle_inclusion VALID (index 299 / size 300; anchor 125)",
+        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G09"
+      },
+      {
+        "claim_id": "G10",
+        "claim_name": "tree_consistency",
+        "expected_status": "NOT_ESTABLISHED",
+        "condition": "consistency proof not provided (GAP)",
+        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G10"
+      },
+      {
+        "claim_id": "G11",
+        "claim_name": "external_root_correspondence",
+        "expected_status": "NOT_ASSESSED",
+        "condition": "mode OFFLINE",
+        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G11"
+      },
+      {
+        "claim_id": "G12",
+        "claim_name": "external_publication",
+        "expected_status": "NOT_ASSESSED",
+        "condition": "mode OFFLINE",
+        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G12"
+      },
+      {
+        "claim_id": "G13",
+        "claim_name": "temporal_evidence",
+        "expected_status": "SUPPORTED",
+        "condition": "leaf ts 1797671847 == created_at/1e9; <= anchor 125 ts 1797674441",
+        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G13"
+      },
+      {
+        "claim_id": "G14",
+        "claim_name": "witness_observation",
+        "expected_status": "NOT_ASSESSED",
+        "condition": "checkpoint is not part of the profile",
+        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G14"
+      },
+      {
+        "claim_id": "G15",
+        "claim_name": "independent_third_party_observation",
+        "expected_status": "NOT_ESTABLISHED",
+        "condition": "no external observers (GAP)",
+        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G15"
+      },
+      {
+        "claim_id": "G16",
+        "claim_name": "payment_related_commitment",
+        "expected_status": "SUPPORTED",
+        "condition": "payment_anchor_type = X402_BASE; payment_hash = bc863884…",
+        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G16"
+      },
+      {
+        "claim_id": "G17",
+        "claim_name": "payment_settlement",
+        "expected_status": "NOT_ASSESSED",
+        "condition": "mode OFFLINE (observed: settlement verified)",
+        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G17"
+      },
+      {
+        "claim_id": "G18",
+        "claim_name": "payer_attribution",
+        "expected_status": "NOT_ASSESSED",
+        "condition": "payer = 0x9727… (observed snapshot; not confirmed offline)",
+        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G18"
+      },
+      {
+        "claim_id": "G19",
+        "claim_name": "cr1_selective_disclosure",
+        "expected_status": "SUPPORTED",
+        "condition": "disclosed slots 0,1,5,6,11: leaf→proof→root; hidden slots are NOT_ESTABLISHED",
+        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G19"
+      },
+      {
+        "claim_id": "G20",
+        "claim_name": "cr1_full_disclosure",
+        "expected_status": "NOT_APPLICABLE",
+        "condition": "the full object is not disclosed (selective view)",
+        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G20"
+      },
+      {
+        "claim_id": "G21",
+        "claim_name": "external_provider_signature",
+        "expected_status": "NOT_ESTABLISHED",
+        "condition": "slot 15 (raw_1click_quote) is not disclosed",
+        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G21"
+      },
+      {
+        "claim_id": "G22",
+        "claim_name": "bilateral_binding",
+        "expected_status": "NOT_APPLICABLE",
+        "condition": "version 0x03",
+        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G22"
+      },
+      {
+        "claim_id": "G23",
+        "claim_name": "ev1_evidence_binding",
+        "expected_status": "NOT_APPLICABLE",
+        "condition": "not EV1",
+        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G23"
+      },
+      {
+        "claim_id": "G24",
+        "claim_name": "evidence_portability",
+        "expected_status": "SUPPORTED",
+        "condition": "input_set covers the CR1_SELECTIVE_OFFLINE profile",
+        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G24"
+      },
+      {
+        "claim_id": "G25",
+        "claim_name": "offline_verification",
+        "expected_status": "SUPPORTED",
+        "condition": "§7.0 steps 1–5 without a network",
+        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G25"
+      },
+      {
+        "claim_id": "G26",
+        "claim_name": "operator_continuity",
+        "expected_status": "NOT_ASSESSED",
+        "condition": "Exit Kit is not part of the profile",
+        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G26"
+      },
+      {
+        "claim_id": "G27",
+        "claim_name": "delivery",
+        "expected_status": "NOT_ESTABLISHED",
+        "condition": "does not follow",
+        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G27"
+      },
+      {
+        "claim_id": "G28",
+        "claim_name": "recipient_acceptance",
+        "expected_status": "NOT_ESTABLISHED",
+        "condition": "does not follow",
+        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G28"
+      },
+      {
+        "claim_id": "G29",
+        "claim_name": "correctness_of_content",
+        "expected_status": "NOT_ESTABLISHED",
+        "condition": "does not follow from integrity",
+        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G29"
+      },
+      {
+        "claim_id": "G30",
+        "claim_name": "legal_enforceability",
+        "expected_status": "NOT_ESTABLISHED",
+        "condition": "not established by a technical check",
+        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G30"
+      }
+    ],
+    "completeness": [
+      {
+        "profile": "CR1_SELECTIVE_OFFLINE",
+        "expected_status": "COMPLETE",
+        "required_materials": [
+          "view.json",
+          "pdr_b64",
+          "leaf_data",
+          "merkle_path",
+          "anchor_root",
+          "anchor_ts",
+          "notary_pubkey",
+          "anchor_index",
+          "anchor_size"
+        ],
+        "present_materials": [
+          "view.json",
+          "pdr_b64",
+          "leaf_data",
+          "merkle_path",
+          "anchor_root",
+          "anchor_ts",
+          "notary_pubkey",
+          "anchor_index",
+          "anchor_size"
+        ],
+        "missing_roles": []
+      }
+    ],
+    "coverage": {
+      "checks": {
+        "applicable": 10,
+        "performed": 7,
+        "valid": 7,
+        "invalid": 0,
+        "indeterminate": 0,
+        "not_checked": 3
+      }
+    }
+  },
+  "invariants": [
+    "valid == signature_valid",
+    "INVALID != NOT_CHECKED",
+    "NOT_ESTABLISHED != CONTRADICTED",
+    "hidden CR1 slots are NOT_ESTABLISHED (not INVALID)",
+    "anchor_index == position - 1 (0-based, cumulative log)"
+  ],
+  "conditional_expectations": [
+    {
+      "when": {
+        "mode": "EXTERNAL_NETWORK"
+      },
+      "expected_status": "VALID",
+      "reason": null,
+      "spec_reference": "§7.0 step 6 (get_root(anchor_seq) == anchor_root)",
+      "check_id": "external_root"
+    },
+    {
+      "when": {
+        "mode": "ONLINE_AOTRUST"
+      },
+      "expected_status": "VALID",
+      "reason": null,
+      "spec_reference": "§7.0 step 7 (settlement==verified; tx_verified_on_chain==true)",
+      "check_id": "payment_settlement"
+    },
+    {
+      "when": {
+        "anchor_status": "pending"
+      },
+      "expected_status": "NOT_CHECKED",
+      "reason": "INPUT_UNAVAILABLE",
+      "spec_reference": "§7.0 step 5",
+      "check_id": "merkle_inclusion"
+    }
+  ],
+  "dynamic_fields": [
+    "anchor_seq",
+    "anchor_size",
+    "anchor_root",
+    "merkle_path",
+    "merkle_tree_size",
+    "anchor_status",
+    "anchor_ts"
+  ],
+  "limitations": [
+    "The expectation is set for the OFFLINE context and the input_set inputs; it is not an assessment of the truth or completeness of the content.",
+    "Historical applicability of the notary key: NOT_ESTABLISHED (valid_from UNKNOWN).",
+    "External provider (1Click): trust in the key is NOT_ASSESSED (provider status UNKNOWN).",
+    "anchor_root/anchor_size/merkle_path are dynamic (class IV): compare only with a dated snapshot at evaluation_time_utc.",
+    "Selective view: 12 of 17 slots are not disclosed; the related claims are NOT_ESTABLISHED.",
+    "Inclusion snapshot: anchor 125 / size 300 (example of 19.12; path 5). The live API at 22.12 19:40 UTC reports anchor 127 / size 304, root 81d9e20e… (different values); dynamic fields (class IV): compare only with a dated snapshot."
+  ],
+  "references": [
+    "VERIFICATION-SPEC.md v1.1 §7.0, §7.3–7.4, §7.6",
+    "GUARANTEE-MATRIX.md v1.1 (G01–G30)",
+    "HISTORICAL-TRUST-POLICY.md v1.0 §2, §6",
+    "reference examples inventory (REF-003)",
+    "expected report contract v0.5 (FROZEN reference copy: vectors/)"
+  ]
+}
