@@ -1,0 +1,178 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:aotrust:evidence-package-manifest.schema:1.0",
+  "title": "AOTrust Evidence Package manifest v1 (schema 1.0)",
+  "description": "Manifest of an AOTrust evidence package (PDR Evidence Package v1). Schema 1.0 (2026-12-22); see the Evidence package spec.",
+  "type": "object",
+  "required": [
+    "package_type",
+    "package_version",
+    "created_at_utc",
+    "evidence_type",
+    "evidence_version",
+    "issuer_id",
+    "evidence",
+    "declared_profiles",
+    "files",
+    "provenance",
+    "limitations"
+  ],
+  "properties": {
+    "package_type": {
+      "const": "AOTRUST-EVIDENCE-PACKAGE"
+    },
+    "package_version": {
+      "type": "string"
+    },
+    "created_at_utc": {
+      "type": "string"
+    },
+    "evidence_type": {
+      "enum": [
+        "PDR-0x03",
+        "PDR-0x04",
+        "CR1-selective",
+        "CR1-full",
+        "EV1",
+        "WITNESS"
+      ]
+    },
+    "evidence_version": {
+      "type": "string"
+    },
+    "verification_spec_ref": {
+      "type": "string"
+    },
+    "issuer_id": {
+      "type": "string"
+    },
+    "evidence": {
+      "type": "object",
+      "required": [
+        "shield_id",
+        "seq",
+        "work_hash",
+        "timestamp_utc"
+      ],
+      "properties": {
+        "shield_id": {
+          "type": "string"
+        },
+        "seq": {
+          "type": "integer"
+        },
+        "work_hash": {
+          "type": "string"
+        },
+        "timestamp_utc": {
+          "type": "integer"
+        }
+      }
+    },
+    "declared_profiles": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "RECEIPT",
+          "OFFLINE_SIGNATURE",
+          "OFFLINE_INCLUSION",
+          "HISTORICAL_TRUST_MATERIALS"
+        ]
+      }
+    },
+    "disclosure_mode": {
+      "enum": [
+        "PRIVATE_ARCHIVE",
+        "SELECTED_DISCLOSURE",
+        "PUBLIC_EXAMPLE"
+      ]
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "role",
+          "size_bytes",
+          "sha256"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "pattern": "^(?!/)(?!.*(^|/)\\.\\.(/|$)).+$"
+          },
+          "role": {
+            "enum": [
+              "readme",
+              "receipt",
+              "inclusion",
+              "anchor",
+              "issuer_key",
+              "key_history",
+              "checkpoint",
+              "disclosure",
+              "content",
+              "observation"
+            ]
+          },
+          "media_type": {
+            "type": "string"
+          },
+          "size_bytes": {
+            "type": "integer"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "format": {
+            "type": "string"
+          },
+          "format_version": {
+            "type": "string"
+          },
+          "source_ref": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "required": [
+        "source_id",
+        "source_type",
+        "source_ref",
+        "observed_at_utc"
+      ],
+      "properties": {
+        "source_id": {
+          "type": "string"
+        },
+        "source_type": {
+          "enum": [
+            "issuer_response",
+            "holder_supplied",
+            "public_registry",
+            "external_observation",
+            "witness_repository",
+            "locally_archived"
+          ]
+        },
+        "source_ref": {
+          "type": "string"
+        },
+        "observed_at_utc": {
+          "type": "string"
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

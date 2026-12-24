@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:aotrust:keys.schema:1.1",
+  "title": "AOTrust public key registry",
+  "description": "Schema of keys.json, the AOTrust public key registry. Version 1.1 (2026-12-24): English description; registry values unchanged from version 1.0.",
+  "type": "object",
+  "required": ["schema_version", "policy_ref", "managed_keys", "external_key_references"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "registry_version": {"type": "string"},
+    "published_at_utc": {"type": ["string", "null"], "format": "date-time"},
+    "policy_ref": {"type": "string"},
+    "notes": {"type": "string"},
+    "managed_keys": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["role", "management", "algorithm", "public_key", "public_key_encoding", "status", "applicability"],
+        "properties": {
+          "role": {"enum": ["notary_issuer", "witness"]},
+          "management": {"enum": ["aotrust"]},
+          "issuer_id": {"type": "string"},
+          "kid": {"type": "string"},
+          "witness_id": {"type": "string"},
+          "algorithm": {"type": "string"},
+          "algorithm_api_label": {"type": "string"},
+          "public_key_encoding": {"enum": ["hex", "base64", "base58"]},
+          "public_key": {"type": "string"},
+          "status": {"enum": ["current", "retired", "revoked", "unknown"]},
+          "applicability": {
+            "type": "object",
+            "required": ["valid_from_utc", "valid_from_basis"],
+            "properties": {
+              "valid_from_utc": {"type": ["string", "null"]},
+              "valid_until_utc": {"type": ["string", "null"]},
+              "valid_from_basis": {"enum": ["OPERATOR_DECLARATION", "ARCHIVED_PUBLICATION", "DOCUMENTED_USE", "EXTERNAL_OBSERVATION", "HISTORICAL_SNAPSHOT", "UNKNOWN"]},
+              "evidence_profiles": {"type": "array", "items": {"type": "string"}}
+            }
+          },
+          "history": {"type": "object"},
+          "sources": {"type": "array", "items": {"type": "string"}},
+          "limitations": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "external_key_references": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["role", "management", "reference_status", "provider_key_status"],
+        "properties": {
+          "role": {"const": "external_provider"},
+          "management": {"const": "external"},
+          "provider": {"type": "string"},
+          "key_id": {"type": ["string", "null"]},
+          "algorithm": {"type": "string"},
+          "public_key_encoding": {"enum": ["hex", "base64", "base58"]},
+          "public_key": {"type": "string"},
+          "reference_status": {"enum": ["referenced"]},
+          "provider_key_status": {"enum": ["unknown"]},
+          "usage": {"type": "string"},
+          "sources": {"type": "array", "items": {"type": "string"}},
+          "limitations": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    }
+  }
+}
