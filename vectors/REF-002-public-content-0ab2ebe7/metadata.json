@@ -1,6 +1,6 @@
 {
   "reference_id": "REF-002",
-  "reference_revision": "rev7",
+  "reference_revision": "rev8",
   "title": "Public Content PDR (paid via x402) - 0ab2ebe7",
   "evidence_type": "PDR-0x03",
   "evidence_version": "v2.3 (0x03; 239 B)",
@@ -38,12 +38,13 @@
     "valid_from of the notary key = UNKNOWN → historical applicability NOT_ESTABLISHED.",
     "Public content PDR from the R13 paid-agent scenario; both agents of the scenario are operated by AOTrust."
   ],
-  "supersedes": "rev6",
+  "supersedes": "rev7",
   "superseded_by": null,
   "frozen_at_utc": "2026-12-25",
   "rev4_at_utc": "2026-12-25",
-  "revision_note": "rev7 (2026-12-25): REF-005 replaced by the current docs live test vector (free-tier bilateral, seq 300, shield 0536ea88; merkle_root and payment_hash = 32 zero bytes); the 2026-09-02 legacy docs example (33a3d62a) is withdrawn from the set. Other references unchanged.",
+  "revision_note": "rev8 (2026-12-25): REF-005 expected_report header aligned (verification_spec_version 1.4 - matches its validity rows and metadata); values unchanged.",
   "rev5_at_utc": "2026-12-25",
   "rev6_at_utc": "2026-12-25",
-  "rev7_at_utc": "2026-12-25"
+  "rev7_at_utc": "2026-12-25",
+  "rev8_at_utc": "2026-12-25"
 }

@@ -1,6 +1,6 @@
 {
   "reference_id": "REF-001",
-  "reference_revision": "rev7",
+  "reference_revision": "rev8",
   "title": "Historical Plain PDR (UNPAID, digest-level) - 2ac35c78",
   "evidence_type": "PDR-0x03",
   "evidence_version": "v2.3 (0x03; 239 B)",
@@ -37,14 +37,15 @@
     "Original content is not included → content correspondence NOT_ESTABLISHED.",
     "valid_from of the notary key = UNKNOWN → historical applicability NOT_ESTABLISHED."
   ],
-  "supersedes": "rev6",
+  "supersedes": "rev7",
   "superseded_by": null,
   "frozen_at_utc": "2026-12-22",
   "rev2_at_utc": "2026-12-24",
-  "revision_note": "rev7 (2026-12-25): REF-005 replaced by the current docs live test vector (free-tier bilateral, seq 300, shield 0536ea88; merkle_root and payment_hash = 32 zero bytes); the 2026-09-02 legacy docs example (33a3d62a) is withdrawn from the set. Other references unchanged.",
+  "revision_note": "rev8 (2026-12-25): REF-005 expected_report header aligned (verification_spec_version 1.4 - matches its validity rows and metadata); values unchanged.",
   "rev3_at_utc": "2026-12-24",
   "rev4_at_utc": "2026-12-25",
   "rev5_at_utc": "2026-12-25",
   "rev6_at_utc": "2026-12-25",
-  "rev7_at_utc": "2026-12-25"
+  "rev7_at_utc": "2026-12-25",
+  "rev8_at_utc": "2026-12-25"
 }

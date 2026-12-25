@@ -1,6 +1,6 @@
-# vectors/: frozen reference examples (reference set rev7, 2026-12-25)
+# vectors/: frozen reference examples (reference set rev8, 2026-12-25)
 
-Status: **FROZEN** (rev1 2026-12-22; rev2 2026-12-24: English edition, values unchanged; rev3 2026-12-24: REF-007 adds the missing agent_sig material; rev4 2026-12-25: REF-002 added — Public Content PDR from the R13 paid-agent scenario; rev5 2026-12-25: REF-002 gains the content_correspondence expectation; rev6 2026-12-25: REF-005 legacy merkle_root note; rev7 2026-12-25: REF-005 replaced by the current docs example (0536ea88); legacy 33a3d62a withdrawn). Any change only by a new revision.
+Status: **FROZEN** (rev1 2026-12-22; rev2 2026-12-24: English edition, values unchanged; rev3 2026-12-24: REF-007 adds the missing agent_sig material; rev4 2026-12-25: REF-002 added — Public Content PDR from the R13 paid-agent scenario; rev5 2026-12-25: REF-002 gains the content_correspondence expectation; rev6 2026-12-25: REF-005 legacy merkle_root note; rev7 2026-12-25: REF-005 replaced by the current docs example (0536ea88); legacy 33a3d62a withdrawn; rev8 2026-12-25: REF-005 expected_report header aligned to spec 1.4). Any change only by a new revision.
 
 | REF | Folder | Type | Profile |
 |---|---|---|---|

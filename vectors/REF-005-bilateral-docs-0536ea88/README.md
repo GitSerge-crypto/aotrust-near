@@ -1,6 +1,6 @@
 # REF-005: Bilateral PDR (0x04), docs live test vector (0536ea88)
 
-Status: **FROZEN** (2026-12-25). Revision: rev7 (replaces the 2026-09-02 docs example of 33a3d62a).
+Status: **FROZEN** (2026-12-25). Revision: rev8 (replaces the 2026-09-02 docs example of 33a3d62a).
 
 - evidence_type: `PDR-0x04` · evidence_version: `v2.4 (0x04)` · profile: `BILATERAL_OFFLINE`
 - what it shows: both signatures (notary + agent); binding == payload_hash; subject_hash == agent_pubkey; `merkle_root` and `payment_hash` are 32 zero bytes; anchor_status pending → inclusion NOT_CHECKED.

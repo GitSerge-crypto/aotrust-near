@@ -1,6 +1,6 @@
 {
   "report_schema_version": "1.0-draft",
-  "verification_spec_version": "1.1",
+  "verification_spec_version": "1.4",
   "reference_id": "REF-005",
   "evidence_type": "PDR-0x04",
   "evidence_version": "v2.4 (0x04)",
