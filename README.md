@@ -55,8 +55,11 @@ This repository is the code for (2) and (3), plus the verifiers that make (1) ch
 | `tools/verify_inclusion.py` | offline Merkle inclusion-proof check (stdlib only, RFC 9162) |
 | `tools/verify_package.py` | offline verifier for an evidence package: inventory, signature, leaf binding, inclusion (needs `cryptography`) |
 | `tools/aotrust_verify.py` | offline CLI verifier (R09): `receipt <pdr>` (239-byte format, issuer Ed25519 signature, optional RFC 9162 inclusion proof), `package <dir>`, `proof`; delegates package/proof to verify_package.py / verify_inclusion.py |
+| `tools/agent_a_record.py` | Agent A of the R13 paid-agent scenario: SHA-256 of a file -> x402 payment ($0.01 USDC, Base) -> `POST /notarize`; saves receipt and API answer (needs `x402`, `eth-account`, `httpx`; key from `PAYER_PRIVATE_KEY`) |
+| `tools/agent_b_verify.py` | Agent B: offline verification of an evidence package (verify_package + content correspondence + anchor status; `--rpc` for the on-chain root check); human and `--json` reports |
 | `tools/conformance.py` | offline conformance runner for the reference vectors: MANIFEST check + deterministic checks vs expected_report (stdlib + cryptography) |
 | `examples/evidence-package-REF-001/` | self-contained example package (receipt, proofs, key, manifest); verify with `python3 tools/verify_package.py examples/evidence-package-REF-001` |
+| `examples/agent-scenario-R13/` | R13 paid-agent scenario: a content hash recorded via x402 ($0.01, Base) and an evidence package with the content included; verify offline with `python3 tools/agent_b_verify.py examples/agent-scenario-R13` |
 | `schemas/evidence-package-manifest.schema.json` | JSON Schema (draft 2020-12) for an evidence package `manifest.json` (manifest v1, schema 1.0) |
 | `schemas/keys.schema.json` | JSON Schema (draft 2020-12) for the public key registry `keys.json` (live at https://api.aotrust.link/.well-known/keys.json, version 1.1) |
 | `schemas/expected-report.schema.json` | JSON Schema (draft 2020-12) for expected_report.json of a reference vector (1.0) |

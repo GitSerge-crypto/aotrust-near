@@ -1,0 +1,60 @@
+{
+ "valid": true,
+ "version": 3,
+ "payment_anchor_type": "X402_BASE",
+ "subject_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+ "payload_hash": "83780b3308ce0ddc5f1868fc77b2c050b27b99921d86ea61cc7120139279ee51",
+ "binding_hash": false,
+ "timestamp_utc": 1798186887,
+ "issuer_id": "notary-node.near",
+ "merkle_root": "0000000000000000000000000000000000000000000000000000000000000000",
+ "receipt_root_committed": false,
+ "anchor_seq": null,
+ "anchor_root": null,
+ "payment_hash": "0ab2ebe7571f02d7495145d8b82255c2a38e3952a80915f2028b4ab2e8ea4550",
+ "signature_valid": true,
+ "leaf_kind": null,
+ "leaf_len": null,
+ "leaf_kind_note": "leaf type is recorded in the anchor log, not in the receipt",
+ "tx_verified_on_chain": true,
+ "near_anchor_tx": null,
+ "log_index": 496,
+ "leaf_data": null,
+ "anchor_status": "pending",
+ "anchor_index": null,
+ "anchor_size": null,
+ "merkle_path": [],
+ "anchor_tx": null,
+ "anchor_note": "record exists but is not covered by the latest anchor yet",
+ "error": null,
+ "merkle_proof": [],
+ "merkle_tree_size": null,
+ "lineage": {
+  "this_record": {
+   "seq": 299,
+   "ts_utc": 1798186887,
+   "class": "paid",
+   "shield_id": "0ab2ebe7",
+   "standing": "FIRST_ELIGIBLE"
+  },
+  "first_record": {
+   "seq": 299,
+   "ts_utc": 1798186887,
+   "class": "paid",
+   "shield_id": "0ab2ebe7"
+  },
+  "first_eligible": {
+   "seq": 299,
+   "ts_utc": 1798186887,
+   "class": "paid",
+   "shield_id": "0ab2ebe7"
+  },
+  "total_records": 1
+ },
+ "work_hash": "83780b3308ce0ddc5f1868fc77b2c050b27b99921d86ea61cc7120139279ee51",
+ "settlement": "verified",
+ "payer": "0x9727Db8c3A2157666c91A3C5ec58c182791f8a9D",
+ "payer_network": "base",
+ "payer_source": "transfer_log",
+ "payer_url": "https://basescan.org/address/0x9727Db8c3A2157666c91A3C5ec58c182791f8a9D"
+}

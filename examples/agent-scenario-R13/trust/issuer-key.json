@@ -1,0 +1,49 @@
+{
+  "schema": "aotrust-issuer-key-v1",
+  "registry_ref": {
+    "file": "keys.json",
+    "registry_version": "1.1",
+    "published_at_utc": "2026-12-24",
+    "url": "https://api.aotrust.link/.well-known/keys.json"
+  },
+  "key": {
+    "role": "notary_issuer",
+    "management": "aotrust",
+    "issuer_id": "notary-node.near",
+    "kid": "1IO8CqvLqS030_sA040Gn0okbAOX4OTK4QHC3mfl6fM",
+    "algorithm": "Ed25519",
+    "algorithm_api_label": "EdDSA",
+    "public_key_encoding": "hex",
+    "public_key": "490f51f23b993eacaff54fc977d9a7689ab7d4ae91504dc6cbdeadb2dbf1f462",
+    "status": "current",
+    "applicability": {
+      "valid_from_utc": null,
+      "valid_until_utc": null,
+      "valid_from_basis": "UNKNOWN",
+      "evidence_profiles": [
+        "PDR-0x03",
+        "PDR-0x04"
+      ]
+    },
+    "history": {
+      "first_documented_at_utc": "2026-06-13",
+      "first_published_at_utc": "2026-10-22",
+      "first_observed_at_utc": "2026-12-19",
+      "retired_at_utc": null,
+      "revoked_at_utc": null
+    },
+    "sources": [
+      "GET https://api.aotrust.link/v1/notary/pubkey (observation 2026-12-19; 2026-12-21)",
+      "https://api.aotrust.link/.well-known/jwks.json (observation 2026-12-21)",
+      "public jwks.json and did.json (2026-10-22)",
+      "published notary public key on the docs site (2026-06-13)",
+      "recomputation of ledger signatures against this key: no mismatches (2026-12-21)"
+    ],
+    "limitations": [
+      "valid_from is not established: first appearance (2026-06-13), publication (2026-10-22) and observation (2026-12-19) are not the start date of applicability",
+      "status current does not mean valid since creation or applicable to all historical PDRs",
+      "key history before 2026-06-13 is not documented"
+    ]
+  },
+  "retrieved_at_utc": "2026-12-25"
+}

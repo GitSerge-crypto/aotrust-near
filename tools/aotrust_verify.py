@@ -105,8 +105,11 @@ def load_pdr_bytes(text: str) -> tuple[bytes, str]:
         except OSError:
             is_file = False
         if is_file:
-            raw = p.read_text(encoding="utf-8", errors="replace").strip()
-            source = str(p)
+            data = p.read_bytes()
+            source = p.name
+            if len(data) == PDR_LEN:          # raw binary receipt (e.g. receipt/pdr.bin)
+                return data, source + " (raw)"
+            raw = data.decode("utf-8", errors="replace").strip()
     compact = "".join(raw.split())
     try:
         b = base64.b64decode(compact, validate=True)

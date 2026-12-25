@@ -1,0 +1,29 @@
+{
+  "schema": "aotrust-key-history-v1",
+  "key": {
+    "kid": "1IO8CqvLqS030_sA040Gn0okbAOX4OTK4QHC3mfl6fM",
+    "issuer_id": "notary-node.near"
+  },
+  "policy_ref": "HISTORICAL-TRUST-POLICY.md v1.0; KEY-HISTORY.md v1.0",
+  "applicability": {
+    "valid_from_utc": null,
+    "valid_until_utc": null,
+    "valid_from_basis": "UNKNOWN"
+  },
+  "history": {
+    "first_documented_at_utc": "2026-06-13",
+    "first_published_at_utc": "2026-10-22",
+    "first_observed_at_utc": "2026-12-19",
+    "retired_at_utc": null,
+    "revoked_at_utc": null
+  },
+  "sources": [
+    "GET https://api.aotrust.link/v1/notary/pubkey (observation 2026-12-19; 2026-12-21)",
+    "https://api.aotrust.link/.well-known/jwks.json (observation 2026-12-21)",
+    "public jwks.json and did.json (2026-10-22)",
+    "published notary public key on the docs site (2026-06-13)",
+    "recomputation of ledger signatures against this key: no mismatches (2026-12-21)"
+  ],
+  "observed_at_utc": "2026-12-25",
+  "note": "HISTORICAL_TRUST_MATERIALS COMPLETE != Historical trust ESTABLISHED"
+}

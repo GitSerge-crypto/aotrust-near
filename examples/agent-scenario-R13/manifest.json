@@ -1,0 +1,107 @@
+{
+  "package_type": "AOTRUST-EVIDENCE-PACKAGE",
+  "package_version": "1",
+  "created_at_utc": "2026-12-25",
+  "evidence_type": "PDR-0x03",
+  "evidence_version": "v2.3 (0x03)",
+  "verification_spec_ref": "VERIFICATION-SPEC.md v1.2",
+  "issuer_id": "notary-node.near",
+  "evidence": {
+    "shield_id": "0ab2ebe7",
+    "seq": 299,
+    "work_hash": "83780b3308ce0ddc5f1868fc77b2c050b27b99921d86ea61cc7120139279ee51",
+    "timestamp_utc": 1798186887
+  },
+  "declared_profiles": [
+    "RECEIPT",
+    "OFFLINE_SIGNATURE",
+    "OFFLINE_INCLUSION",
+    "HISTORICAL_TRUST_MATERIALS"
+  ],
+  "disclosure_mode": "PUBLIC_EXAMPLE",
+  "provenance": {
+    "source_id": "aotrust-public-api",
+    "source_type": "issuer_response",
+    "source_ref": "POST /notarize (x402, 2026-12-25T08:21:27Z, tx 0x0ab2ebe7571f02d7495145d8b82255c2a38e3952a80915f2028b4ab2e8ea4550); GET /v1/pdr/verify/{pdr_b64} (snapshot 2026-12-25)",
+    "observed_at_utc": "2026-12-25T08:21:27Z"
+  },
+  "limitations": [
+    "historical issuer key applicability NOT_ESTABLISHED (valid_from UNKNOWN)",
+    "both agents (A and B) are operated by AOTrust: demonstration of role separation, not a third party",
+    "content is AOTrust's own MIT-licensed text (permitted public content, not an authorship claim)",
+    "anchor fields are a snapshot of 2026-12-25 and are date-bound (re-check with --rpc)",
+    "manifest is the builder's declaration, not an attestation; it does not list itself"
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "readme",
+      "media_type": "text/markdown",
+      "size_bytes": 4300,
+      "sha256": "2864355a06b521475f6fa8f1c7e2c9a960f9ecf901037fa505cc96c6589a198e"
+    },
+    {
+      "path": "content/CONFORMANCE.md",
+      "role": "content",
+      "media_type": "text/markdown",
+      "size_bytes": 6003,
+      "sha256": "83780b3308ce0ddc5f1868fc77b2c050b27b99921d86ea61cc7120139279ee51"
+    },
+    {
+      "path": "observations/agent-b-report-2026-12-25.json",
+      "role": "observation",
+      "media_type": "application/json",
+      "size_bytes": 1200,
+      "sha256": "984869ff18291fc7f5f2bf703c40149cab05521fa7f4e1e25203194c42310d36"
+    },
+    {
+      "path": "observations/api-verify-2026-12-25-pending.json",
+      "role": "observation",
+      "media_type": "application/json",
+      "size_bytes": 1793,
+      "sha256": "cf792bed8674a8664725eb7ee2128a637674b0652b306303cd14d739e16e48ce"
+    },
+    {
+      "path": "observations/api-verify-2026-12-25.json",
+      "role": "observation",
+      "media_type": "application/json",
+      "size_bytes": 2663,
+      "sha256": "1a99ada5a91886a1ccf56b3bbc5136255d3468ce20409fe2d8d83df272fdca0f"
+    },
+    {
+      "path": "proofs/anchor.json",
+      "role": "anchor",
+      "media_type": "application/json",
+      "size_bytes": 364,
+      "sha256": "f921c18e987b36ce3fbb3f55e0cf5035df1138eba1354eae6b27d6e0e8ebb110"
+    },
+    {
+      "path": "proofs/inclusion.json",
+      "role": "inclusion",
+      "media_type": "application/json",
+      "size_bytes": 879,
+      "sha256": "39b1f4ca9aaf34428feeb6acb5420cba589b9d864fd3480386567e15abddac99"
+    },
+    {
+      "path": "receipt/pdr.bin",
+      "role": "receipt",
+      "media_type": "application/octet-stream",
+      "size_bytes": 239,
+      "sha256": "c78f189dfbc9fca28e74013bcf8ee393b0d829bff8e149910b60f8f95ea7fa30"
+    },
+    {
+      "path": "trust/issuer-key.json",
+      "role": "issuer_key",
+      "media_type": "application/json",
+      "size_bytes": 1806,
+      "sha256": "bfcd0f3e43b69bc54aec8234c5ee5a603009aabf71121d59b03de82f6dc953d1"
+    },
+    {
+      "path": "trust/key-history.json",
+      "role": "key_history",
+      "media_type": "application/json",
+      "size_bytes": 1053,
+      "sha256": "a9f2cf70fa0f587266e55f3e01ff42d8f03b71443638a1101e84dc6147b36d69"
+    }
+  ]
+}

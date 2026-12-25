@@ -1,0 +1,67 @@
+{
+ "valid": true,
+ "version": 3,
+ "payment_anchor_type": "X402_BASE",
+ "subject_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+ "payload_hash": "83780b3308ce0ddc5f1868fc77b2c050b27b99921d86ea61cc7120139279ee51",
+ "binding_hash": false,
+ "timestamp_utc": 1798186887,
+ "issuer_id": "notary-node.near",
+ "merkle_root": "0000000000000000000000000000000000000000000000000000000000000000",
+ "receipt_root_committed": false,
+ "anchor_seq": 129,
+ "anchor_root": "bdcf67489cd99ebb59f10dd77df96898625acdf302ada477f369dae1bc8dddf4",
+ "payment_hash": "0ab2ebe7571f02d7495145d8b82255c2a38e3952a80915f2028b4ab2e8ea4550",
+ "signature_valid": true,
+ "leaf_kind": 16,
+ "leaf_len": 145,
+ "leaf_kind_note": "leaf type is recorded in the anchor log, not in the receipt",
+ "tx_verified_on_chain": true,
+ "near_anchor_tx": "2taqnpwoLV163snZfDRAHgQRLuvbtp7gGZLnjRLxqREp",
+ "log_index": 496,
+ "leaf_data": "1017da64c5ea4303b5da26214dbcc4266c8f438af69366f3442beb968c46a59743c78f189dfbc9fca28e74013bcf8ee393b0d829bff8e149910b60f8f95ea7fa3018f47172718e360083780b3308ce0ddc5f1868fc77b2c050b27b99921d86ea61cc7120139279ee510000000000000000000000000000000000000000000000000000000000000000000000000000012b",
+ "anchor_status": "anchored",
+ "anchor_index": 305,
+ "anchor_size": 306,
+ "merkle_path": [
+  "17da64c5ea4303b5da26214dbcc4266c8f438af69366f3442beb968c46a59743",
+  "1f1e4a8943e9a4ca2a094eb447299bb6660bbb2d774096fdc5a9739c346bca31",
+  "bfa0260068cfd9b02eeb79aa964c8e7dcfef70a9a68c6c52faf34269f3256f49",
+  "5a48e2db6df1dd9973b66672686e84d28169cd2cc6dd085db53fad001eded2b7"
+ ],
+ "anchor_tx": "2taqnpwoLV163snZfDRAHgQRLuvbtp7gGZLnjRLxqREp",
+ "anchor_note": "inclusion path for the anchor that covers this record; verify leaf per RFC 9162",
+ "error": null,
+ "tx_verified_cached": true,
+ "merkle_tree_size": 306,
+ "merkle_proof": [],
+ "merkle_note": "anchor_root resolved from the ledger; inclusion path is available via the transparency log",
+ "lineage": {
+  "this_record": {
+   "seq": 299,
+   "ts_utc": 1798186887,
+   "class": "paid",
+   "shield_id": "0ab2ebe7",
+   "standing": "FIRST_ELIGIBLE"
+  },
+  "first_record": {
+   "seq": 299,
+   "ts_utc": 1798186887,
+   "class": "paid",
+   "shield_id": "0ab2ebe7"
+  },
+  "first_eligible": {
+   "seq": 299,
+   "ts_utc": 1798186887,
+   "class": "paid",
+   "shield_id": "0ab2ebe7"
+  },
+  "total_records": 1
+ },
+ "work_hash": "83780b3308ce0ddc5f1868fc77b2c050b27b99921d86ea61cc7120139279ee51",
+ "settlement": "verified",
+ "payer": "0x9727Db8c3A2157666c91A3C5ec58c182791f8a9D",
+ "payer_network": "base",
+ "payer_source": "transfer_log",
+ "payer_url": "https://basescan.org/address/0x9727Db8c3A2157666c91A3C5ec58c182791f8a9D"
+}
