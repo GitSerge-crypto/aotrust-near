@@ -197,7 +197,7 @@ against the chain, not against our word.
 ## If AOTrust disappears
 
 1. This directory keeps every receipt: hashes, timestamps, signatures, anchor transaction ids.
-2. Receipts stay verifiable forever: signature → notary public key in `MANIFEST.json`;
+2. Receipts stay verifiable as long as the key, the materials and the chain records are kept: signature → notary public key in `MANIFEST.json`;
    inclusion → Merkle root from `anchors.jsonl` → transaction on NEAR.
 3. To continue the log elsewhere, any party can start a new Merkle log and re-anchor
    these leaves; nothing in the format depends on our servers.

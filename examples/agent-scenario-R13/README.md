@@ -14,7 +14,7 @@ Agent B verifies the evidence using only the files in this folder - **without ca
 - **Anchor:** anchor **#129** (tree size 306), root
   `bdcf67489cd99ebb59f10dd77df96898625acdf302ada477f369dae1bc8dddf4`, NEAR transaction `2taqnpwoLV163snZfDRAHgQRLuvbtp7gGZLnjRLxqREp`, anchor time
   1798189421 (unix, UTC).
-- **Inclusion:** leaf at log position 496, anchor index 305,
+- **Inclusion:** `log_index` 496 (opaque append id), tree position 306 (anchor_index 305),
   proof path in `proofs/inclusion.json`.
 
 ## How Agent B verifies (offline)
@@ -45,7 +45,8 @@ What Agent B checks:
 - **Proves (within the stated profile):** the bytes of `content/CONFORMANCE.md` hash to the
   work_hash recorded in a valid signed receipt; the leaf is included in anchor root
   `bdcf67489cd99ebb...`; the anchor record is on the NEAR contract (check with `--rpc`);
-  the notarization was paid through x402 on Base (transaction above).
+  a payment commitment is recorded in the receipt (`payment_hash`, x402 on Base), and the API reports
+  the settlement as verified (transaction above; re-check that transaction on Base yourself).
 - **Does not prove:** that the content is true or authored by anyone in particular; that Agent A or
   Agent B is an independent third party; any future state; or that the anchor root was published
   independently (that is the `--rpc` step).

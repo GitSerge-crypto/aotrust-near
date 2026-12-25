@@ -1,6 +1,6 @@
 # REF-005: Bilateral PDR (0x04), docs live test vector (33a3d62a)
 
-Status: **FROZEN** (2026-12-22; rev2 2026-12-24, English edition). Revision: rev4.
+Status: **FROZEN** (2026-12-22; rev2 2026-12-24, English edition). Revision: rev5.
 
 - evidence_type: `PDR-0x04` · evidence_version: `v2.4 (0x04)` · profile: `BILATERAL_OFFLINE`
 - what it shows: both signatures; binding == payload_hash; subject_hash == agent_pubkey; anchor_status pending → inclusion NOT_CHECKED.

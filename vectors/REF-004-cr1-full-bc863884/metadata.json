@@ -1,6 +1,6 @@
 {
   "reference_id": "REF-004",
-  "reference_revision": "rev4",
+  "reference_revision": "rev5",
   "title": "CR1 full audit view - NEAR Intents swap (bc863884)",
   "evidence_type": "CR1-full",
   "evidence_version": "AOT-CR1",
@@ -38,11 +38,12 @@
     "External provider (1Click): trust in the key NOT_ASSESSED.",
     "Full receipt disclosed (17 slots)."
   ],
-  "supersedes": "rev3",
+  "supersedes": "rev4",
   "superseded_by": null,
   "frozen_at_utc": "2026-12-22",
   "rev2_at_utc": "2026-12-24",
-  "revision_note": "rev4 (2026-12-25): REF-002 (Public Content PDR, R13 paid-agent scenario) added; the six references of rev3 are unchanged (values equal).",
+  "revision_note": "rev5 (2026-12-25): REF-002 expected_report adds the content_correspondence class-II check and pins VERIFICATION-SPEC v1.2; the runner now checks the observed work_hash, enforces Merkle bounds and (fn,sn)==(0,0) completeness, and runs the content check; existing values unchanged.",
   "rev3_at_utc": "2026-12-24",
-  "rev4_at_utc": "2026-12-25"
+  "rev4_at_utc": "2026-12-25",
+  "rev5_at_utc": "2026-12-25"
 }

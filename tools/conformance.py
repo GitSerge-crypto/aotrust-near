@@ -20,9 +20,8 @@ This runner is NOT a new normative source. Normative rules:
     the AOT-CR1 library (aotrust-confidential-receipts, MIT, (c) 2026 AOTrust) and
     vendored here so the runner is self-contained.
 
-Dependencies: Python 3.10+, stdlib only (the runner does not need `cryptography`:
-verify is skipped with SKIP if it is unavailable). Actually Ed25519 requires
-`cryptography`; without it the signature checks report SKIP.
+Dependencies: Python 3.10+ and `cryptography` (pip install cryptography) for the Ed25519
+checks; without it the signature checks report SKIP and the set cannot PASS.
 """
 from __future__ import annotations
 
@@ -75,10 +74,22 @@ def ed25519_verify(pub: bytes, sig: bytes, msg: bytes) -> bool:
 
 def verify_merkle_rfc9162(leaf_hex: str, path: list[str], index: int, size: int,
                           root_hex: str) -> bool:
-    """RFC 9162 section 2.1.3 inclusion proof (single-leaf path)."""
+    """RFC 9162 section 2.1.3 inclusion proof (single-leaf path).
+
+    Bounds: 0 <= index < size, size >= 1; a tree of size 1 has an empty path and
+    root == leaf. After the fold the (fn, sn) counters must reach (0, 0): a path
+    that is too short is not a proof.
+    """
+    if size < 1 or index < 0 or index >= size:
+        return False
+    if size == 1:
+        return not path and leaf_hex.lower() == root_hex.lower()
+    if not path:
+        return False
     fn, sn = index, size - 1
-    r = leaf_hex
+    r = leaf_hex.lower()
     for p in path:
+        p = p.lower()
         if fn % 2 == 1 or fn == sn:
             r = sha256_hex(b"\x01" + bytes.fromhex(p) + bytes.fromhex(r))
             while fn != 0 and fn % 2 == 0:
@@ -88,7 +99,9 @@ def verify_merkle_rfc9162(leaf_hex: str, path: list[str], index: int, size: int,
             r = sha256_hex(b"\x01" + bytes.fromhex(r) + bytes.fromhex(p))
         fn //= 2
         sn //= 2
-    return r == root_hex
+    if fn != 0 or sn != 0:
+        return False
+    return r == root_hex.lower()
 
 
 # ------------------------------------------- AOT-CR1 rules (vendored, MIT)
@@ -316,7 +329,12 @@ def run_ref(ref: Path) -> list[tuple[str, str, str]]:
             if not h:
                 emit(cid, "INVALID")
             elif h["version"] == 3 and cr1_root is None:
-                emit(cid, "VALID", "0x03: work_hash = payload_hash")
+                ow = obs.get("work_hash")
+                if isinstance(ow, str) and ow:
+                    ok = ow.lower() == h["payload_hash"].hex().lower()
+                    emit(cid, "VALID" if ok else "INVALID", "0x03: work_hash == payload_hash (observed)")
+                else:
+                    emit(cid, "VALID", "0x03: work_hash = payload_hash (definitional; no observed work_hash)")
             elif cr1_root is not None:
                 ok = cr1_root == h["payload_hash"].hex()
                 emit(cid, "VALID" if ok else "INVALID", "0x03: root == payload_hash")
@@ -392,11 +410,26 @@ def run_ref(ref: Path) -> list[tuple[str, str, str]]:
             path = obs.get("merkle_path") or []
             root = obs.get("anchor_root")
             idx, size = obs.get("anchor_index"), obs.get("anchor_size")
-            if not (leaf_hex and path and root and idx is not None and size is not None):
+            if (not (leaf_hex and root and idx is not None and size is not None)
+                    or (not path and int(size) != 1)):
                 emit(cid, "NOT_CHECKED", "no inclusion materials (INPUT_UNAVAILABLE)")
             else:
                 leaf = sha256_hex(b"\x00" + bytes.fromhex(leaf_hex))
                 ok = verify_merkle_rfc9162(leaf, path, int(idx), int(size), root)
+                emit(cid, "VALID" if ok else "INVALID")
+        elif cid == "content_correspondence":
+            cf = None
+            for cand in ("inputs/content.md",):
+                p = ref / cand
+                if p.is_file():
+                    cf = p
+                    break
+            if not h or cf is None:
+                emit(cid, "NOT_CHECKED", "no content file in inputs/")
+            elif h["version"] != 3:
+                emit(cid, "NOT_APPLICABLE", "content correspondence is defined for plain 0x03 receipts")
+            else:
+                ok = sha256_hex(cf.read_bytes()) == h["payload_hash"].hex()
                 emit(cid, "VALID" if ok else "INVALID")
         elif cid == "external_root":
             emit(cid, "SKIP", "offline: expectation is NOT_CHECKED (NETWORK_DISABLED)")

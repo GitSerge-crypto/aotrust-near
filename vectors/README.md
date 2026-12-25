@@ -1,6 +1,6 @@
-# vectors/: frozen reference examples (reference set rev4, 2026-12-25)
+# vectors/: frozen reference examples (reference set rev5, 2026-12-25)
 
-Status: **FROZEN** (rev1 2026-12-22; rev2 2026-12-24: English edition, values unchanged; rev3 2026-12-24: REF-007 adds the missing agent_sig material; rev4 2026-12-25: REF-002 added — Public Content PDR from the R13 paid-agent scenario). Any change only by a new revision.
+Status: **FROZEN** (rev1 2026-12-22; rev2 2026-12-24: English edition, values unchanged; rev3 2026-12-24: REF-007 adds the missing agent_sig material; rev4 2026-12-25: REF-002 added — Public Content PDR from the R13 paid-agent scenario; rev5 2026-12-25: REF-002 gains the content_correspondence expectation, runner hardening). Any change only by a new revision.
 
 | REF | Folder | Type | Profile |
 |---|---|---|---|
@@ -15,4 +15,4 @@ Status: **FROZEN** (rev1 2026-12-22; rev2 2026-12-24: English edition, values un
 Structure: `expected_report.json` (expectation), `metadata.json` (provenance, FROZEN), `inputs/`, `observed/`, `README.md`.
 Checksums: `MANIFEST.sha256`.
 
-Revision notes: rev2 (2026-12-24) is an English edition of the rev1 set (2026-12-22); values, hashes, statuses and claim identifiers are unchanged. rev3 (2026-12-24) adds `inputs/agent_sig_b64.txt` to REF-007 (the bytes whose sha256 was already declared in its input_set), so every deterministic expectation of the set is recomputable from the published files. rev4 (2026-12-25) adds REF-002 (Public Content PDR from the R13 paid-agent scenario, content included); the six rev3 references are unchanged.
+Revision notes: rev2 (2026-12-24) is an English edition of the rev1 set (2026-12-22); values, hashes, statuses and claim identifiers are unchanged. rev3 (2026-12-24) adds `inputs/agent_sig_b64.txt` to REF-007 (the bytes whose sha256 was already declared in its input_set), so every deterministic expectation of the set is recomputable from the published files. rev4 (2026-12-25) adds REF-002 (Public Content PDR from the R13 paid-agent scenario, content included); the six rev3 references are unchanged. rev5 (2026-12-25) adds the content_correspondence expectation to REF-002 and hardens tools/conformance.py (observed work_hash check, Merkle bounds and completeness, content check).

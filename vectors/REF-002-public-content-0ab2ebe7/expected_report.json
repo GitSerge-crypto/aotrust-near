@@ -74,7 +74,7 @@
           "pdr_b64"
         ],
         "condition": "length == 239 and version in {3,4}",
-        "spec_reference": "VERIFICATION-SPEC v1.1 §7.0 step 1"
+        "spec_reference": "VERIFICATION-SPEC v1.2 §7.0 step 1"
       },
       {
         "check_id": "issuer_signature",
@@ -98,6 +98,18 @@
         ],
         "condition": "work_hash == payload_hash.hex()",
         "spec_reference": "§7.0 step 3"
+      },
+      {
+        "check_id": "content_correspondence",
+        "scope": "inputs/content.md vs payload_hash",
+        "expected_status": "VALID",
+        "reason": null,
+        "required_materials": [
+          "pdr_b64",
+          "content"
+        ],
+        "condition": "SHA-256(content) == payload_hash (0x03 work_hash)",
+        "spec_reference": "VERIFICATION-SPEC v1.2 §7.0 step 3 (content correspondence)"
       },
       {
         "check_id": "leaf_binding",
@@ -431,9 +443,9 @@
     ],
     "coverage": {
       "checks": {
-        "applicable": 7,
-        "performed": 5,
-        "valid": 5,
+        "applicable": 8,
+        "performed": 6,
+        "valid": 6,
         "invalid": 0,
         "indeterminate": 0,
         "not_checked": 2

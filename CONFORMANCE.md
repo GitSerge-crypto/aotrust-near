@@ -48,7 +48,8 @@ What it does, in this order:
    the result with `expected_status`:
    - `format_parse` (239 bytes; version in {0x03, 0x04});
    - `issuer_signature` (Ed25519 over the AOTrust frame `u32le(2147484061) | u32le(175) | payload`);
-   - `work_hash_mapping` (0x03: work_hash = payload_hash; CR1: Merkle root = payload_hash);
+   - `work_hash_mapping` (0x03: observed work_hash == payload_hash; CR1: Merkle root = payload_hash);
+   - `content_correspondence` (SHA-256 of `inputs/content.md` == payload_hash; REF-002);
    - `cr1_root_binding`, `cr1_revealed_slot_proofs`, `cr1_full_slot_commitments`
      (AOT-CR1 leaf / node / Merkle rules, vendored from the AOT-CR1 library);
    - `provider_signature` (1Click quote signature; the signing message is vendored from the
@@ -56,7 +57,7 @@ What it does, in this order:
    - `bilateral_binding` (sha256(work_hash | agent_sig | agent_pubkey) == payload_hash) and
      `agent_signature` (Ed25519 over the frame of work_hash);
    - `leaf_binding` (leaf_data 145 B, kind 0x10, pdr_digest == sha256(PDR));
-   - `merkle_inclusion` (RFC 9162 inclusion proof against anchor_root).
+   - `merkle_inclusion` (RFC 9162 inclusion proof against anchor_root; bounds 0<=index<size, size 1 = empty path, (fn,sn) must end at (0,0)).
 3. **Offline class rule.** Expectations that cannot be computed offline (`external_root`,
    `payment_settlement`) must be stated as NOT_CHECKED or NOT_APPLICABLE; the runner reports them
    as SKIP and flags a rule mismatch if the expectation claims anything else.
@@ -67,7 +68,7 @@ runner reports INVALID for the affected checks and `RESULT: FAIL` (exit 1).
 
 ## 3. What conformance covers, and what it does not
 
-Covered: the deterministic expectations of the six references (class II of the vector invariants),
+Covered: the deterministic expectations of the seven references (class II of the vector invariants),
 the integrity of the set, and the offline-class rule for non-computable expectations.
 
 Not covered: live observations (class IV: anchor state, settlement), policy-dependent expectations
@@ -92,11 +93,13 @@ finding and should be reported (see `SECURITY.md` for the contact).
 
 ## 5. Versions
 
-- `vectors/` — reference set **rev4** (2026-12-25): rev2 was the English edition (2026-12-22 rev1
-  frozen); rev3 added `inputs/agent_sig_b64.txt` to REF-007; rev4 adds REF-002 (Public Content PDR
-  from the R13 paid-agent scenario, content included). Values and expected statuses of the first
-  six references are unchanged since rev1.
-- `tools/conformance.py` — v1.0 (2026-12-24).
+- `vectors/` — reference set **rev5** (2026-12-25): rev2 was the English edition (2026-12-22 rev1
+  frozen); rev3 added `inputs/agent_sig_b64.txt` to REF-007; rev4 added REF-002 (Public Content PDR
+  from the R13 paid-agent scenario, content included); rev5 adds the `content_correspondence`
+  expectation to REF-002. Values and expected statuses of the first six references are unchanged
+  since rev1.
+- `tools/conformance.py` — v1.1 (2026-12-25): observed work_hash check, Merkle bounds and
+  completeness, content check; v1.0 (2026-12-24).
 - `schemas/expected-report.schema.json` — 1.0 (2026-12-24), English edition of draft v0.5.
 
 The runner implements no normative rules of its own: the CR1 and 1Click message rules are taken
