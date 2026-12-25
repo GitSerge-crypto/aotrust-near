@@ -1,6 +1,6 @@
 # REF-001: Plain PDR (0x03), historical, UNPAID, 2ac35c78
 
-Status: **FROZEN** (2026-12-22; rev2 2026-12-24, English edition). Revision: rev3.
+Status: **FROZEN** (2026-12-22; rev2 2026-12-24, English edition). Revision: rev4.
 
 - evidence_type: `PDR-0x03` · evidence_version: `v2.3 (0x03)` · profile: `OFFLINE_INCLUSION`
 - what it shows: a 239 B PDR; the signature; work_hash; the v2 leaf; inclusion (anchor 126 / size 301, snapshot); offline context.

@@ -12,11 +12,12 @@ not add rules; it describes how the vectors and the runner are used.
 
 ## 1. What is in `vectors/`
 
-Six reference examples (frozen; changes only by a new revision):
+Seven reference examples (frozen; changes only by a new revision):
 
 | REF | Type | What it exercises |
 |---|---|---|
 | REF-001 | plain PDR 0x03 | signature, work_hash, v2 leaf binding, Merkle inclusion |
+| REF-002 | plain PDR 0x03 (paid, content included) | R13 record: signature, work_hash, v2 leaf binding, inclusion, content correspondence |
 | REF-003 | CR1 selective view | CR1 root binding, revealed slot proofs, hidden slot = NOT_CHECKED |
 | REF-004 | CR1 full view | CR1 root binding, all 17 slot commitments, 1Click quote signature |
 | REF-005 | bilateral PDR 0x04 | binding hash, agent signature over work_hash, pending anchor |
@@ -91,10 +92,10 @@ finding and should be reported (see `SECURITY.md` for the contact).
 
 ## 5. Versions
 
-- `vectors/` — reference set **rev3** (2026-12-24): rev2 was the English edition (2026-12-22 rev1
-  frozen); rev3 adds `inputs/agent_sig_b64.txt` to REF-007 so that every deterministic expectation
-  of the set is recomputable from the published files. Values and expected statuses are unchanged
-  since rev1.
+- `vectors/` — reference set **rev4** (2026-12-25): rev2 was the English edition (2026-12-22 rev1
+  frozen); rev3 added `inputs/agent_sig_b64.txt` to REF-007; rev4 adds REF-002 (Public Content PDR
+  from the R13 paid-agent scenario, content included). Values and expected statuses of the first
+  six references are unchanged since rev1.
 - `tools/conformance.py` — v1.0 (2026-12-24).
 - `schemas/expected-report.schema.json` — 1.0 (2026-12-24), English edition of draft v0.5.
 

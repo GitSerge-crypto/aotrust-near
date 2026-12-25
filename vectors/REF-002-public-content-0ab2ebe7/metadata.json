@@ -1,0 +1,46 @@
+{
+  "reference_id": "REF-002",
+  "reference_revision": "rev4",
+  "title": "Public Content PDR (paid via x402) - 0ab2ebe7",
+  "evidence_type": "PDR-0x03",
+  "evidence_version": "v2.3 (0x03; 239 B)",
+  "status": "FROZEN",
+  "origin": {
+    "type": "R13_PAID_AGENT_SCENARIO",
+    "source_ref": "POST /notarize (x402, tx 0x0ab2ebe7571f02d7495145d8b82255c2a38e3952a80915f2028b4ab2e8ea4550); GET /v1/pdr/verify/{pdr_b64} (snapshot 2026-12-25); ledger seq 299",
+    "captured_at_utc": "2026-12-25T08:21:27Z"
+  },
+  "specification": {
+    "version": "1.2",
+    "source_ref": "VERIFICATION-SPEC.md v1.2"
+  },
+  "expectation_provenance": {
+    "authored_by": "AOTrust (operator agent)",
+    "authored_at_utc": "2026-12-25",
+    "basis_refs": [
+      "VERIFICATION-SPEC.md v1.2",
+      "GUARANTEE-MATRIX.md v1.2",
+      "HISTORICAL-TRUST-POLICY.md v1.0",
+      "expected report contract v0.5",
+      "examples/agent-scenario-R13 (R13)"
+    ],
+    "approved_by": "AOTrust owner",
+    "approved_at_utc": "2026-12-25",
+    "approval_ref": "owner decision 2026-12-25 (R13)"
+  },
+  "expected_report_ref": "vectors/REF-002-public-content-0ab2ebe7/expected_report.json",
+  "observations": {
+    "observed_ref": "observed/verify.json (2026-12-25)"
+  },
+  "limitations": [
+    "An expectation, not an observed response.",
+    "Content is included in inputs/content.md (CONFORMANCE.md of aotrust-near at commit 35569b3, MIT) → content correspondence checkable.",
+    "valid_from of the notary key = UNKNOWN → historical applicability NOT_ESTABLISHED.",
+    "Public content PDR from the R13 paid-agent scenario; both agents of the scenario are operated by AOTrust."
+  ],
+  "supersedes": null,
+  "superseded_by": null,
+  "frozen_at_utc": "2026-12-25",
+  "rev4_at_utc": "2026-12-25",
+  "revision_note": "rev4 (2026-12-25): REF-002 (Public Content PDR, R13 paid-agent scenario) added; content included as inputs/content.md; the six references of rev3 are unchanged (values equal)."
+}
