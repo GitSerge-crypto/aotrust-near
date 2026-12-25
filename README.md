@@ -54,6 +54,7 @@ This repository is the code for (2) and (3), plus the verifiers that make (1) ch
 | `tools/aotrust_export.py` | exit kit: `export` / `verify` / `roots`, works on an exported directory |
 | `tools/verify_inclusion.py` | offline Merkle inclusion-proof check (stdlib only, RFC 9162) |
 | `tools/verify_package.py` | offline verifier for an evidence package: inventory, signature, leaf binding, inclusion (needs `cryptography`) |
+| `tools/aotrust_verify.py` | offline CLI verifier (R09): `receipt <pdr>` (239-byte format, issuer Ed25519 signature, optional RFC 9162 inclusion proof), `package <dir>`, `proof`; delegates package/proof to verify_package.py / verify_inclusion.py |
 | `tools/conformance.py` | offline conformance runner for the reference vectors: MANIFEST check + deterministic checks vs expected_report (stdlib + cryptography) |
 | `examples/evidence-package-REF-001/` | self-contained example package (receipt, proofs, key, manifest); verify with `python3 tools/verify_package.py examples/evidence-package-REF-001` |
 | `schemas/evidence-package-manifest.schema.json` | JSON Schema (draft 2020-12) for an evidence package `manifest.json` (manifest v1, schema 1.0) |
