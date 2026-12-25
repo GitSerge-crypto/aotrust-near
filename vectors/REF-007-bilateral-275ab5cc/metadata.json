@@ -1,6 +1,6 @@
 {
   "reference_id": "REF-007",
-  "reference_revision": "rev6",
+  "reference_revision": "rev7",
   "title": "Bilateral PDR (0x04) - ledger seq 215 / shield 275ab5cc (bilateral test pair, anchored)",
   "evidence_type": "PDR-0x04",
   "evidence_version": "v2.4 (0x04)",
@@ -37,13 +37,14 @@
     "An expectation, not an observed response.",
     "valid_from UNKNOWN → NOT_ESTABLISHED."
   ],
-  "supersedes": "rev5",
+  "supersedes": "rev6",
   "superseded_by": null,
   "frozen_at_utc": "2026-12-22",
   "rev2_at_utc": "2026-12-24",
-  "revision_note": "rev6 (2026-12-25): REF-005 README documents its legacy merkle_root value (scope note in spec v1.4); runner v1.2 checks the work_hash bytes inside leaf_data and reports NOT_CHECKED when observed work_hash is absent; reference READMEs cite spec v1.4 / matrix v1.3. Existing values unchanged.",
+  "revision_note": "rev7 (2026-12-25): REF-005 replaced by the current docs live test vector (free-tier bilateral, seq 300, shield 0536ea88; merkle_root and payment_hash = 32 zero bytes); the 2026-09-02 legacy docs example (33a3d62a) is withdrawn from the set. Other references unchanged.",
   "rev3_at_utc": "2026-12-24",
   "rev4_at_utc": "2026-12-25",
   "rev5_at_utc": "2026-12-25",
-  "rev6_at_utc": "2026-12-25"
+  "rev6_at_utc": "2026-12-25",
+  "rev7_at_utc": "2026-12-25"
 }

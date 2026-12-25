@@ -1,0 +1,21 @@
+{
+  "reference_id": "REF-005",
+  "kind": "BILATERAL_PDR_0x04 (docs vector, mainnet)",
+  "source": "bilateral.html section 6 (live test vector), seq 300",
+  "shield_id": "0536ea88",
+  "issued_at_utc": "2026-12-25T12:55:36Z",
+  "pdr_b64": "BAEAyGcuawAAAABub3Rhcnktbm9kZS5uZWFyAAAAAAAAAAAAAAAAAAAAAAAAAABUrBALrKUXDXwrtBgPm7Aw4M0vrCKIJzE/w339sYL1/Wv0IUSjXIGnUFrk8hSQHVb773Gp5i/5j80du7E76MU2AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFo/4/WEGRv6ZAbIgYC/v4t98E+sjVmrc+HsVo4MKeUBCHICcv+XbybZCnTU+E9i3vHmpOsAbXfEGT3ncDIx2AY=",
+  "pdr_len": 239,
+  "version": 4,
+  "sig_scheme": 1,
+  "payment_anchor_type": 0,
+  "payment_anchor_type_label": "UNPAID",
+  "timestamp_utc": 1798203336,
+  "issuer_id": "notary-node.near",
+  "work_hash": "901e40d33d8d62ad47edc10cf2c83c7063fb7ed256c79d34cc4df646ac84e5af",
+  "agent_pubkey": "54ac100baca5170d7c2bb4180f9bb030e0cd2fac228827313fc37dfdb182f5fd",
+  "agent_sig_b64": "SIwH65ZIIDl9pAwB2TvE923L3GGl+2ndKHuIQv6RaYf5cRoZD7SHAy/3Th5DTNlC5OPF3ylKHcqOJH+HjSEbDw==",
+  "binding_hash": "6bf42144a35c81a7505ae4f214901d56fbef71a9e62ff98fcd1dbbb13be8c536",
+  "seq": 300,
+  "notes": "Free-tier (UNPAID) bilateral PDR issued 2026-12-25 via POST /v1/shield/free (agent_sig + agent_pubkey); merkle_root and payment_hash are 32 zero bytes; /v1/shield/lookup/0536ea88 returns the same PDR (not a rebuild). Replaces the 2026-09-02 docs example (shield 33a3d62a, legacy non-zero merkle_root) withdrawn in rev7."
+}

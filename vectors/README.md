@@ -1,6 +1,6 @@
-# vectors/: frozen reference examples (reference set rev6, 2026-12-25)
+# vectors/: frozen reference examples (reference set rev7, 2026-12-25)
 
-Status: **FROZEN** (rev1 2026-12-22; rev2 2026-12-24: English edition, values unchanged; rev3 2026-12-24: REF-007 adds the missing agent_sig material; rev4 2026-12-25: REF-002 added — Public Content PDR from the R13 paid-agent scenario; rev5 2026-12-25: REF-002 gains the content_correspondence expectation; rev6 2026-12-25: REF-005 legacy merkle_root note, runner v1.2). Any change only by a new revision.
+Status: **FROZEN** (rev1 2026-12-22; rev2 2026-12-24: English edition, values unchanged; rev3 2026-12-24: REF-007 adds the missing agent_sig material; rev4 2026-12-25: REF-002 added — Public Content PDR from the R13 paid-agent scenario; rev5 2026-12-25: REF-002 gains the content_correspondence expectation; rev6 2026-12-25: REF-005 legacy merkle_root note; rev7 2026-12-25: REF-005 replaced by the current docs example (0536ea88); legacy 33a3d62a withdrawn). Any change only by a new revision.
 
 | REF | Folder | Type | Profile |
 |---|---|---|---|
@@ -8,7 +8,7 @@ Status: **FROZEN** (rev1 2026-12-22; rev2 2026-12-24: English edition, values un
 | REF-002 | `REF-002-public-content-0ab2ebe7/` | PDR-0x03 | OFFLINE_INCLUSION |
 | REF-003 | `REF-003-cr1-selective-bc863884/` | CR1-selective | CR1_SELECTIVE_OFFLINE |
 | REF-004 | `REF-004-cr1-full-bc863884/` | CR1-full | CR1_FULL_OFFLINE |
-| REF-005 | `REF-005-bilateral-docs-33a3d62a/` | PDR-0x04 | BILATERAL_OFFLINE |
+| REF-005 | `REF-005-bilateral-docs-0536ea88/` | PDR-0x04 | BILATERAL_OFFLINE |
 | REF-006 | `REF-006-cr1-full-88f40035/` | CR1-full | CR1_FULL_OFFLINE |
 | REF-007 | `REF-007-bilateral-275ab5cc/` | PDR-0x04 | BILATERAL_INCLUSION_OFFLINE |
 

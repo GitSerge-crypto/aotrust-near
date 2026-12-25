@@ -9,23 +9,23 @@
     {
       "id": "pdr_b64",
       "role": "evidence",
-      "sha256": "e76048db38c64089849b58ec8d2096d5c4517d5648550b3b1dac45699822ce95",
-      "source": "inputs/bilateral_docs_vector.json (bilateral.html §6; seq 71; shield 33a3d62a; 239 B; version 4)"
+      "sha256": "3c07b5fd74ea1fd870ccc1a98990ca5b69c2db77e3f546a8050321643f5f9c57",
+      "source": "inputs/bilateral_docs_vector.json (bilateral.html §6; seq 300; shield 0536ea88; 239 B; version 4)"
     },
     {
       "id": "work_hash",
       "role": "content_digest",
-      "source": "2f77a4bc… (docs vector)"
+      "source": "901e40d3… (docs vector)"
     },
     {
       "id": "agent_pubkey",
       "role": "agent_key",
-      "source": "f47e48f0… (= subject_hash; docs vector)"
+      "source": "54ac100b… (= subject_hash; docs vector)"
     },
     {
       "id": "agent_sig",
       "role": "agent_signature",
-      "sha256": "f6a1ec2bd81d1be3ee841771d06c2979b68f774485c0db30555fe7fff56b7e8e",
+      "sha256": "30e6637f2ea6940ab2053495888b98c153ef59cd39f08d0600269c77b5375d39",
       "source": "docs vector (64 B; frame of 32 bytes over work_hash)"
     },
     {
@@ -39,7 +39,7 @@
     "network_access": false,
     "aotrust_access": false,
     "trust_policy_ref": "HISTORICAL-TRUST-POLICY.md v1.0",
-    "evaluation_time_utc": "2026-12-22T00:00:00Z"
+    "evaluation_time_utc": "2026-12-25T13:00:00Z"
   },
   "expectations": {
     "validity": [
@@ -52,7 +52,7 @@
           "pdr_b64"
         ],
         "condition": "length == 239 and version in {3,4}",
-        "spec_reference": "VERIFICATION-SPEC v1.1 §7.0 step 1"
+        "spec_reference": "VERIFICATION-SPEC v1.4 §7.0 step 1"
       },
       {
         "check_id": "issuer_signature",
@@ -189,7 +189,7 @@
         "policy": "HISTORICAL-TRUST-POLICY.md v1.0 §6",
         "source": "keys.json v1.0 (valid_from=null; basis UNKNOWN)",
         "scope": "notary_issuer / notary-node.near",
-        "time": "2026-12-22",
+        "time": "2026-12-25",
         "assumptions": [],
         "limitations": [
           "first appearance/publication/observation ≠ valid_from"
@@ -201,208 +201,208 @@
         "claim_id": "G01",
         "claim_name": "pdr_format_validity",
         "expected_status": "SUPPORTED",
-        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G01"
+        "spec_reference": "GUARANTEE-MATRIX.md v1.3 G01"
       },
       {
         "claim_id": "G02",
         "claim_name": "pdr_signature_validity",
         "expected_status": "SUPPORTED",
-        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G02"
+        "spec_reference": "GUARANTEE-MATRIX.md v1.3 G02"
       },
       {
         "claim_id": "G03",
         "claim_name": "signed_data_integrity",
         "expected_status": "SUPPORTED",
-        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G03"
+        "spec_reference": "GUARANTEE-MATRIX.md v1.3 G03"
       },
       {
         "claim_id": "G04",
         "claim_name": "issuer_attribution",
         "expected_status": "CONDITIONAL",
         "condition": "trust in keys.json v1.0 (operator statement)",
-        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G04"
+        "spec_reference": "GUARANTEE-MATRIX.md v1.3 G04"
       },
       {
         "claim_id": "G05",
         "claim_name": "historical_issuer_attribution",
         "expected_status": "NOT_ESTABLISHED",
         "condition": "valid_from is null (UNKNOWN)",
-        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G05"
+        "spec_reference": "GUARANTEE-MATRIX.md v1.3 G05"
       },
       {
         "claim_id": "G06",
         "claim_name": "content_correspondence",
         "expected_status": "NOT_ESTABLISHED",
         "condition": "original content bytes are not included",
-        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G06"
+        "spec_reference": "GUARANTEE-MATRIX.md v1.3 G06"
       },
       {
         "claim_id": "G07",
         "claim_name": "subject_binding",
         "expected_status": "SUPPORTED",
         "condition": "subject_hash == agent_pubkey; agent signature VALID under this key (0x04)",
-        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G07"
+        "spec_reference": "GUARANTEE-MATRIX.md v1.3 G07"
       },
       {
         "claim_id": "G08",
         "claim_name": "work_binding",
         "expected_status": "NOT_ESTABLISHED",
         "condition": "original work bytes are not included",
-        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G08"
+        "spec_reference": "GUARANTEE-MATRIX.md v1.3 G08"
       },
       {
         "claim_id": "G09",
         "claim_name": "merkle_inclusion",
         "expected_status": "NOT_ESTABLISHED",
         "condition": "anchor_status pending (leaf_data and inclusion are unavailable)",
-        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G09"
+        "spec_reference": "GUARANTEE-MATRIX.md v1.3 G09"
       },
       {
         "claim_id": "G10",
         "claim_name": "tree_consistency",
         "expected_status": "NOT_ESTABLISHED",
         "condition": "consistency proof not provided (GAP)",
-        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G10"
+        "spec_reference": "GUARANTEE-MATRIX.md v1.3 G10"
       },
       {
         "claim_id": "G11",
         "claim_name": "external_root_correspondence",
         "expected_status": "NOT_ASSESSED",
         "condition": "mode OFFLINE",
-        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G11"
+        "spec_reference": "GUARANTEE-MATRIX.md v1.3 G11"
       },
       {
         "claim_id": "G12",
         "claim_name": "external_publication",
         "expected_status": "NOT_ASSESSED",
-        "condition": "mode OFFLINE (observed: near_anchor_tx 4ncr7V9…, seq 71)",
-        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G12"
+        "condition": "mode OFFLINE (observed: near_anchor_tx null, seq 300)",
+        "spec_reference": "GUARANTEE-MATRIX.md v1.3 G12"
       },
       {
         "claim_id": "G13",
         "claim_name": "temporal_evidence",
         "expected_status": "NOT_ESTABLISHED",
         "condition": "anchor_status pending, no anchor time T",
-        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G13"
+        "spec_reference": "GUARANTEE-MATRIX.md v1.3 G13"
       },
       {
         "claim_id": "G14",
         "claim_name": "witness_observation",
         "expected_status": "NOT_ASSESSED",
         "condition": "checkpoint is not part of the profile",
-        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G14"
+        "spec_reference": "GUARANTEE-MATRIX.md v1.3 G14"
       },
       {
         "claim_id": "G15",
         "claim_name": "independent_third_party_observation",
         "expected_status": "NOT_ESTABLISHED",
         "condition": "no external observers (GAP)",
-        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G15"
+        "spec_reference": "GUARANTEE-MATRIX.md v1.3 G15"
       },
       {
         "claim_id": "G16",
         "claim_name": "payment_related_commitment",
         "expected_status": "SUPPORTED",
-        "condition": "payment_anchor_type = X402_BASE; payment_hash = 33a3d62a…",
-        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G16"
+        "condition": "payment_anchor_type = UNPAID; payment_hash = 32 zero bytes",
+        "spec_reference": "GUARANTEE-MATRIX.md v1.3 G16"
       },
       {
         "claim_id": "G17",
         "claim_name": "payment_settlement",
         "expected_status": "NOT_ASSESSED",
         "condition": "mode OFFLINE (observed: settlement unknown)",
-        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G17"
+        "spec_reference": "GUARANTEE-MATRIX.md v1.3 G17"
       },
       {
         "claim_id": "G18",
         "claim_name": "payer_attribution",
         "expected_status": "NOT_ESTABLISHED",
         "condition": "no payer (lookup null)",
-        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G18"
+        "spec_reference": "GUARANTEE-MATRIX.md v1.3 G18"
       },
       {
         "claim_id": "G19",
         "claim_name": "cr1_selective_disclosure",
         "expected_status": "NOT_APPLICABLE",
         "condition": "evidence_type = PDR-0x04 (not CR1)",
-        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G19"
+        "spec_reference": "GUARANTEE-MATRIX.md v1.3 G19"
       },
       {
         "claim_id": "G20",
         "claim_name": "cr1_full_disclosure",
         "expected_status": "NOT_APPLICABLE",
         "condition": "not CR1",
-        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G20"
+        "spec_reference": "GUARANTEE-MATRIX.md v1.3 G20"
       },
       {
         "claim_id": "G21",
         "claim_name": "external_provider_signature",
         "expected_status": "NOT_APPLICABLE",
         "condition": "not CR1",
-        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G21"
+        "spec_reference": "GUARANTEE-MATRIX.md v1.3 G21"
       },
       {
         "claim_id": "G22",
         "claim_name": "bilateral_binding",
         "expected_status": "SUPPORTED",
         "condition": "both signatures VALID (notary + agent); payload_hash == binding hash",
-        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G22"
+        "spec_reference": "GUARANTEE-MATRIX.md v1.3 G22"
       },
       {
         "claim_id": "G23",
         "claim_name": "ev1_evidence_binding",
         "expected_status": "NOT_APPLICABLE",
         "condition": "not EV1",
-        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G23"
+        "spec_reference": "GUARANTEE-MATRIX.md v1.3 G23"
       },
       {
         "claim_id": "G24",
         "claim_name": "evidence_portability",
         "expected_status": "SUPPORTED",
         "condition": "input_set covers the BILATERAL_OFFLINE profile (signatures and binding)",
-        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G24"
+        "spec_reference": "GUARANTEE-MATRIX.md v1.3 G24"
       },
       {
         "claim_id": "G25",
         "claim_name": "offline_verification",
         "expected_status": "CONDITIONAL",
         "condition": "steps 1–3 plus §7.2 without a network; steps 4–5 NOT_CHECKED (anchor_status pending)",
-        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G25"
+        "spec_reference": "GUARANTEE-MATRIX.md v1.3 G25"
       },
       {
         "claim_id": "G26",
         "claim_name": "operator_continuity",
         "expected_status": "NOT_ASSESSED",
         "condition": "Exit Kit is not part of the profile",
-        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G26"
+        "spec_reference": "GUARANTEE-MATRIX.md v1.3 G26"
       },
       {
         "claim_id": "G27",
         "claim_name": "delivery",
         "expected_status": "NOT_ESTABLISHED",
         "condition": "does not follow",
-        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G27"
+        "spec_reference": "GUARANTEE-MATRIX.md v1.3 G27"
       },
       {
         "claim_id": "G28",
         "claim_name": "recipient_acceptance",
         "expected_status": "NOT_ESTABLISHED",
         "condition": "does not follow",
-        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G28"
+        "spec_reference": "GUARANTEE-MATRIX.md v1.3 G28"
       },
       {
         "claim_id": "G29",
         "claim_name": "correctness_of_content",
         "expected_status": "NOT_ESTABLISHED",
         "condition": "does not follow from integrity",
-        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G29"
+        "spec_reference": "GUARANTEE-MATRIX.md v1.3 G29"
       },
       {
         "claim_id": "G30",
         "claim_name": "legal_enforceability",
         "expected_status": "NOT_ESTABLISHED",
         "condition": "not established by a technical check",
-        "spec_reference": "GUARANTEE-MATRIX.md v1.1 G30"
+        "spec_reference": "GUARANTEE-MATRIX.md v1.3 G30"
       }
     ],
     "completeness": [
@@ -467,14 +467,14 @@
   "limitations": [
     "The expectation is set for the OFFLINE context and the input_set inputs; it is not an assessment of the truth or completeness of the content.",
     "Historical applicability of the notary key: NOT_ESTABLISHED (valid_from UNKNOWN).",
-    "anchor_status pending: the record (seq 71, 2026-09-02) is not found in the anchoring log (neither the original nor a rebuild), so inclusion is not checked; observed: near_anchor_tx 4ncr7V9…, class paid, settlement unknown, no payer.",
-    "merkle_root = cafc7a89… (legacy field, non-zero); do NOT use it for inclusion (reserved, §7.6).",
-    "The canonical copy is the docs vector (original: payment_hash = 33a3d62a…); the API lookup returns a rebuilt PDR (payment_hash = 0x00*32); see notes in inputs/bilateral_docs_vector.json.",
+    "anchor_status pending: the record (seq 300, 2026-12-25) was issued after the last anchor run and is not yet anchored (hourly cumulative anchoring), so inclusion is not checked; observed: near_anchor_tx null, class free, settlement unknown, no payer.",
+    "merkle_root = 32 zero bytes (reserved, §7.6). Not used for inclusion.",
+    "The docs vector is a free-tier (UNPAID) bilateral PDR; the API lookup returns the same PDR (payment_hash = 0x00*32).",
     "Original content bytes are not included → content correspondence NOT_ESTABLISHED."
   ],
   "references": [
-    "VERIFICATION-SPEC.md v1.1 §7.0, §7.2 (bilateral), §7.6",
-    "GUARANTEE-MATRIX.md v1.1 (G01–G30)",
+    "VERIFICATION-SPEC.md v1.4 §7.0, §7.2 (bilateral), §7.6",
+    "GUARANTEE-MATRIX.md v1.3 (G01–G30)",
     "HISTORICAL-TRUST-POLICY.md v1.0 §6",
     "reference examples inventory (REF-005)",
     "expected report contract v0.5 (FROZEN reference copy: vectors/)"

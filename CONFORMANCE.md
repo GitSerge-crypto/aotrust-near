@@ -20,7 +20,7 @@ Seven reference examples (frozen; changes only by a new revision):
 | REF-002 | plain PDR 0x03 (paid, content included) | R13 record: signature, work_hash, v2 leaf binding, inclusion, content correspondence |
 | REF-003 | CR1 selective view | CR1 root binding, revealed slot proofs, hidden slot = NOT_CHECKED |
 | REF-004 | CR1 full view | CR1 root binding, all 17 slot commitments, 1Click quote signature |
-| REF-005 | bilateral PDR 0x04 | binding hash, agent signature over work_hash, pending anchor |
+| REF-005 | bilateral PDR 0x04 (current docs live test vector, free-tier, 2026-12-25) | binding hash, agent signature over work_hash, pending anchor |
 | REF-006 | CR1 full view (historical) | same checks on an older example |
 | REF-007 | bilateral PDR 0x04 (anchored) | binding, agent signature, leaf binding, inclusion |
 
@@ -96,8 +96,7 @@ finding and should be reported (see `SECURITY.md` for the contact).
 - `vectors/` — reference set **rev6** (2026-12-25; commit `ad78ec3` of this repository, `vectors/MANIFEST.sha256` sha256 a953be68ef97504c1b9bb5af0dc6ef4f8c0d386cc0e7ea3ac648d840a286f1a9 — recompute it yourself): rev2 was the English edition (2026-12-22 rev1
   frozen); rev3 added `inputs/agent_sig_b64.txt` to REF-007; rev4 added REF-002 (Public Content PDR
   from the R13 paid-agent scenario, content included); rev5 adds the `content_correspondence`
-  expectation to REF-002; rev6 adds the REF-005 legacy merkle_root note and runner v1.2. Values and expected statuses of the first six references are unchanged
-  since rev1.
+  expectation to REF-002; rev6 adds the REF-005 legacy merkle_root note and runner v1.2; rev7 replaces REF-005 with the current docs live test vector (free-tier bilateral, seq 300, shield 0536ea88; merkle_root = 32 zero bytes) and withdraws the 2026-09-02 legacy docs example from the set. Values and expected statuses of the other references are unchanged since rev1.
 - `tools/conformance.py` — v1.2 (2026-12-25): leaf work_hash check, NOT_CHECKED fallback; v1.1 (2026-12-25): observed work_hash check, Merkle bounds and
   completeness, content check; v1.0 (2026-12-24).
 - `schemas/expected-report.schema.json` — 1.0 (2026-12-24), English edition of draft v0.5.

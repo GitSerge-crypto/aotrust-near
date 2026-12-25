@@ -64,7 +64,7 @@ This repository is the code for (2) and (3), plus the verifiers that make (1) ch
 | `schemas/evidence-package-manifest.schema.json` | JSON Schema (draft 2020-12) for an evidence package `manifest.json` (manifest v1, schema 1.0) |
 | `schemas/keys.schema.json` | JSON Schema (draft 2020-12) for the public key registry `keys.json` (live at https://api.aotrust.link/.well-known/keys.json, version 1.1) |
 | `schemas/expected-report.schema.json` | JSON Schema (draft 2020-12) for expected_report.json of a reference vector (1.0) |
-| `vectors/` | frozen reference examples (REF-001, 002, 003, 004, 005, 006, 007): expected_report.json, metadata.json, inputs/, observed/, MANIFEST.sha256 — rev6 (2026-12-25); run `python3 tools/conformance.py vectors` |
+| `vectors/` | frozen reference examples (REF-001, 002, 003, 004, 005, 006, 007): expected_report.json, metadata.json, inputs/, observed/, MANIFEST.sha256 — rev7 (2026-12-25); run `python3 tools/conformance.py vectors` |
 | `CONFORMANCE.md` | what conformance covers, how to run the runner, how to use your own implementation |
 | `verify/` | static browser page: paste a receipt, read `get_root` from a public RPC, compare the roots |
 | `examples/leaves.jsonl` | 3 synthetic leaves showing the leaf file format (no client data) |

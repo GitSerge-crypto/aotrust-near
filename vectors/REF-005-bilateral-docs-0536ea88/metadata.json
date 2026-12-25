@@ -1,0 +1,51 @@
+{
+  "reference_id": "REF-005",
+  "reference_revision": "rev7",
+  "title": "Bilateral PDR (0x04) - docs live test vector (0536ea88, seq 300, 2026-12-25)",
+  "evidence_type": "PDR-0x04",
+  "evidence_version": "v2.4 (0x04)",
+  "status": "FROZEN",
+  "origin": {
+    "type": "PUBLISHED_EXAMPLE",
+    "source_ref": "bilateral.html section 6 (live test vector) → inputs/bilateral_docs_vector.json",
+    "captured_at_utc": "2026-12-25"
+  },
+  "specification": {
+    "version": "1.4",
+    "source_ref": "VERIFICATION-SPEC.md v1.4"
+  },
+  "expectation_provenance": {
+    "authored_by": "AOTrust (operator agent)",
+    "authored_at_utc": "2026-12-25",
+    "basis_refs": [
+      "VERIFICATION-SPEC.md v1.4",
+      "GUARANTEE-MATRIX.md v1.3",
+      "HISTORICAL-TRUST-POLICY.md v1.0",
+      "expected report contract v0.5",
+      "reference examples inventory"
+    ],
+    "approved_by": "AOTrust owner",
+    "approved_at_utc": "2026-12-25",
+    "approval_ref": "owner decision 2026-12-22"
+  },
+  "expected_report_ref": "vectors/REF-005-bilateral-docs-0536ea88/expected_report.json",
+  "observations": {
+    "observed_ref": "API lookup/verify 2026-12-25 (pending)"
+  },
+  "limitations": [
+    "An expectation, not an observed response.",
+    "anchor_status pending, inclusion is not checked.",
+    "Free tier (UNPAID): no payment; payment_hash = 0x00*32.",
+    "valid_from UNKNOWN → NOT_ESTABLISHED."
+  ],
+  "supersedes": "rev6",
+  "superseded_by": null,
+  "frozen_at_utc": "2026-12-25",
+  "rev2_at_utc": "2026-12-24",
+  "revision_note": "rev7 (2026-12-25): REF-005 replaced by the current docs live test vector - free-tier (UNPAID) bilateral PDR 2026-12-25, seq 300, shield 0536ea88; merkle_root and payment_hash are 32 zero bytes. The 2026-09-02 docs example (shield 33a3d62a; legacy non-zero merkle_root) is withdrawn from the vector set (described in spec 7.6 scope note). Spec v1.4; matrix v1.3.",
+  "rev3_at_utc": "2026-12-24",
+  "rev4_at_utc": "2026-12-25",
+  "rev5_at_utc": "2026-12-25",
+  "rev6_at_utc": "2026-12-25",
+  "rev7_at_utc": "2026-12-25"
+}
