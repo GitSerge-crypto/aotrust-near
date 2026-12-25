@@ -334,7 +334,7 @@ def run_ref(ref: Path) -> list[tuple[str, str, str]]:
                     ok = ow.lower() == h["payload_hash"].hex().lower()
                     emit(cid, "VALID" if ok else "INVALID", "0x03: work_hash == payload_hash (observed)")
                 else:
-                    emit(cid, "VALID", "0x03: work_hash = payload_hash (definitional; no observed work_hash)")
+                    emit(cid, "NOT_CHECKED", "0x03: no observed work_hash (INPUT_UNAVAILABLE)")
             elif cr1_root is not None:
                 ok = cr1_root == h["payload_hash"].hex()
                 emit(cid, "VALID" if ok else "INVALID", "0x03: root == payload_hash")
@@ -404,6 +404,9 @@ def run_ref(ref: Path) -> list[tuple[str, str, str]]:
             else:
                 ld = bytes.fromhex(leaf_hex)
                 ok = (len(ld) == 145 and ld[0] == 0x10 and ld[33:65] == sha256(pdr))
+                wh = obs.get("work_hash")
+                if ok and isinstance(wh, str) and wh:
+                    ok = ld[73:105].hex() == wh.lower()
                 emit(cid, "VALID" if ok else "INVALID")
         elif cid == "merkle_inclusion":
             leaf_hex = obs.get("leaf_data")
@@ -419,8 +422,7 @@ def run_ref(ref: Path) -> list[tuple[str, str, str]]:
                 emit(cid, "VALID" if ok else "INVALID")
         elif cid == "content_correspondence":
             cf = None
-            for cand in ("inputs/content.md",):
-                p = ref / cand
+            for p in sorted((ref / "inputs").glob("content.*")):
                 if p.is_file():
                     cf = p
                     break

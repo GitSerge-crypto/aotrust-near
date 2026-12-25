@@ -1,6 +1,6 @@
 {
   "reference_id": "REF-006",
-  "reference_revision": "rev5",
+  "reference_revision": "rev6",
   "title": "Historical CR1 full view - NEAR Intents swap (88f40035, 2026-12-17)",
   "evidence_type": "CR1-full",
   "evidence_version": "AOT-CR1",
@@ -38,12 +38,13 @@
     "External provider (1Click): trust in the key NOT_ASSESSED.",
     "Historical example (2026-12-17): compatibility of the older examples."
   ],
-  "supersedes": "rev4",
+  "supersedes": "rev5",
   "superseded_by": null,
   "frozen_at_utc": "2026-12-22",
   "rev2_at_utc": "2026-12-24",
-  "revision_note": "rev5 (2026-12-25): REF-002 expected_report adds the content_correspondence class-II check and pins VERIFICATION-SPEC v1.2; the runner now checks the observed work_hash, enforces Merkle bounds and (fn,sn)==(0,0) completeness, and runs the content check; existing values unchanged.",
+  "revision_note": "rev6 (2026-12-25): REF-005 README documents its legacy merkle_root value (scope note in spec v1.4); runner v1.2 checks the work_hash bytes inside leaf_data and reports NOT_CHECKED when observed work_hash is absent; reference READMEs cite spec v1.4 / matrix v1.3. Existing values unchanged.",
   "rev3_at_utc": "2026-12-24",
   "rev4_at_utc": "2026-12-25",
-  "rev5_at_utc": "2026-12-25"
+  "rev5_at_utc": "2026-12-25",
+  "rev6_at_utc": "2026-12-25"
 }

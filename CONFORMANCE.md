@@ -56,7 +56,7 @@ What it does, in this order:
      AOT-CR1 library; slot 15 of the full view);
    - `bilateral_binding` (sha256(work_hash | agent_sig | agent_pubkey) == payload_hash) and
      `agent_signature` (Ed25519 over the frame of work_hash);
-   - `leaf_binding` (leaf_data 145 B, kind 0x10, pdr_digest == sha256(PDR));
+   - `leaf_binding` (leaf_data 145 B, kind 0x10, pdr_digest == sha256(PDR), work_hash bytes == observed work_hash);
    - `merkle_inclusion` (RFC 9162 inclusion proof against anchor_root; bounds 0<=index<size, size 1 = empty path, (fn,sn) must end at (0,0)).
 3. **Offline class rule.** Expectations that cannot be computed offline (`external_root`,
    `payment_settlement`) must be stated as NOT_CHECKED or NOT_APPLICABLE; the runner reports them
@@ -98,7 +98,7 @@ finding and should be reported (see `SECURITY.md` for the contact).
   from the R13 paid-agent scenario, content included); rev5 adds the `content_correspondence`
   expectation to REF-002. Values and expected statuses of the first six references are unchanged
   since rev1.
-- `tools/conformance.py` — v1.1 (2026-12-25): observed work_hash check, Merkle bounds and
+- `tools/conformance.py` — v1.2 (2026-12-25): leaf work_hash check, NOT_CHECKED fallback; v1.1 (2026-12-25): observed work_hash check, Merkle bounds and
   completeness, content check; v1.0 (2026-12-24).
 - `schemas/expected-report.schema.json` — 1.0 (2026-12-24), English edition of draft v0.5.
 

@@ -1,6 +1,6 @@
 {
   "reference_id": "REF-002",
-  "reference_revision": "rev5",
+  "reference_revision": "rev6",
   "title": "Public Content PDR (paid via x402) - 0ab2ebe7",
   "evidence_type": "PDR-0x03",
   "evidence_version": "v2.3 (0x03; 239 B)",
@@ -38,10 +38,11 @@
     "valid_from of the notary key = UNKNOWN → historical applicability NOT_ESTABLISHED.",
     "Public content PDR from the R13 paid-agent scenario; both agents of the scenario are operated by AOTrust."
   ],
-  "supersedes": "rev4",
+  "supersedes": "rev5",
   "superseded_by": null,
   "frozen_at_utc": "2026-12-25",
   "rev4_at_utc": "2026-12-25",
-  "revision_note": "rev5 (2026-12-25): REF-002 expected_report adds the content_correspondence class-II check and pins VERIFICATION-SPEC v1.2; the runner now checks the observed work_hash, enforces Merkle bounds and (fn,sn)==(0,0) completeness, and runs the content check; existing values unchanged.",
-  "rev5_at_utc": "2026-12-25"
+  "revision_note": "rev6 (2026-12-25): REF-005 README documents its legacy merkle_root value (scope note in spec v1.4); runner v1.2 checks the work_hash bytes inside leaf_data and reports NOT_CHECKED when observed work_hash is absent; reference READMEs cite spec v1.4 / matrix v1.3. Existing values unchanged.",
+  "rev5_at_utc": "2026-12-25",
+  "rev6_at_utc": "2026-12-25"
 }
