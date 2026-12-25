@@ -93,7 +93,7 @@ finding and should be reported (see `SECURITY.md` for the contact).
 
 ## 5. Versions
 
-- `vectors/` — reference set **rev5** (2026-12-25): rev2 was the English edition (2026-12-22 rev1
+- `vectors/` — reference set **rev5** (2026-12-25; commit `6d51b81` of this repository, `vectors/MANIFEST.sha256` sha256 fe324cf7… — recompute it yourself): rev2 was the English edition (2026-12-22 rev1
   frozen); rev3 added `inputs/agent_sig_b64.txt` to REF-007; rev4 added REF-002 (Public Content PDR
   from the R13 paid-agent scenario, content included); rev5 adds the `content_correspondence`
   expectation to REF-002. Values and expected statuses of the first six references are unchanged
