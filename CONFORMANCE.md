@@ -93,7 +93,7 @@ finding and should be reported (see `SECURITY.md` for the contact).
 
 ## 5. Versions
 
-- `vectors/` — reference set **rev7** (2026-12-25; commit `f192c03` of this repository, `vectors/MANIFEST.sha256` sha256 fbe9ec70d333f23e21287bfb15a9a9c3a33005acb19aeca46498de84bbf248ae — recompute it yourself): rev2 was the English edition (2026-12-22 rev1
+- `vectors/` — reference set **rev8** (2026-12-25; commit `47c28b2` of this repository, `vectors/MANIFEST.sha256` sha256 dfa81dc68d591e8ecb47527bd47b14e5116937c205b5ecbced7341e98ddfe89a — recompute it yourself): rev2 was the English edition (2026-12-22 rev1
   frozen); rev3 added `inputs/agent_sig_b64.txt` to REF-007; rev4 added REF-002 (Public Content PDR
   from the R13 paid-agent scenario, content included); rev5 adds the `content_correspondence`
   expectation to REF-002; rev6 adds the REF-005 legacy merkle_root note and runner v1.2; rev7 replaces REF-005 with the current docs live test vector (free-tier bilateral, seq 300, shield 0536ea88; merkle_root = 32 zero bytes) and withdraws the 2026-09-02 legacy docs example from the set. rev8 aligns the REF-005 expected_report header (verification_spec_version 1.4). Values and expected statuses of the other references are unchanged since rev1.
